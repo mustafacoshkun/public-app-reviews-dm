@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Pilot ayrışma incelemesi</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 980px; margin: 20px auto; padding: 0 16px; color: #222; }
+  .top { font-size: 14px; display: flex; justify-content: space-between; }
+  .card { border: 1px solid #ddd; border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .card.done { border-left: 6px solid #2f7d4f; }
+  .head { font-size: 13px; color: #666; display: flex; gap: 12px; }
+  .agree { color: #a05a00; font-weight: bold; }
+  .text { font-size: 18px; line-height: 1.5; background: #f6f6f2; padding: 10px 14px; margin: 8px 0; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { border: 1px solid #e3e3e3; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f3ef; width: 150px; }
+  .lab { display: inline-block; background: #eef; border-radius: 3px; padding: 1px 6px; margin: 1px 2px; }
+  .flag { display: inline-block; background: #fff3d6; border-radius: 3px; padding: 1px 6px; margin: 1px 2px; }
+  .verdict { margin-top: 8px; font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  textarea { width: 100%; height: 40px; font: inherit; font-size: 14px; margin-top: 6px; }
+  button { font-size: 14px; padding: 5px 14px; cursor: pointer; }
+  .ok { color: #2f7d4f; } .err { color: #b00020; font-weight: bold; }
+  .help { background: #eef6f0; border-left: 4px solid #2f7d4f; padding: 10px 14px; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/">← Etiketleme sayfası</a> <span id="prog"></span></div>
+<h2>Pilot ayrışma incelemesi</h2>
+<div class="help">
+Her kartta sizin etiketiniz ile modellerin etiketi farklı. Her biri için bir karar seçin ve <b>Kaydet</b>'e basın:
+<ul style="margin:6px 0">
+  <li><b>Model haklı</b>: benim etiketim hatalı → “Etiketimi düzelt” bağlantısıyla düzeltin (yeni sekmede açılır).</li>
+  <li><b>Ben haklıyım</b>: model hatalı; kod kitabı açık, model uymamış.</li>
+  <li><b>Kod kitabı belirsiz</b>: ikisi de savunulabilir; kural gerekli → notta hangi kuralı istediğinizi yazın.</li>
+</ul>
+Turuncu “iki model aynı” etiketi: iki model birlikte sizden ayrışıyor (kod kitabı sinyali olabilir).
+Kartlar önce bunlar, sonra diğerleri, en sonda yalnızca işaret farkları olacak şekilde sıralıdır.
+</div>
+<div id="list"></div>
+
+<script>
+const fmt = (o) => (o.labels.map(l => `<span class="lab">${l}</span>`).join(" ") || "—") +
+  (o.flags.length ? " " + o.flags.map(f => `<span class="flag">${f}</span>`).join(" ") : "");
+let data, reviews = {};
+
+function card(it, i) {
+  const r = reviews[it.id] || {};
+  const v = (val, label) => `<label><input type="radio" name="v_${it.id}" value="${val}" ${r.verdict === val ? "checked" : ""}> ${label}</label>`;
+  return `<div class="card ${r.verdict ? "done" : ""}" id="c_${it.id}">
+    <div class="head"><b>${i + 1}. ${it.id}</b> <span>${it.kind === "flags_only" ? "yalnızca işaret farkı" : "kategori/duygu farkı"}</span>
+      ${it.models_agree ? '<span class="agree">iki model aynı</span>' : ""}</div>
+    <div class="text"></div>
+    <table>
+      <tr><th>Sizin etiketiniz</th><td>${fmt(it.gold)}</td></tr>
+      <tr><th>${data.primary.replace("pilot_", "")}</th><td>${fmt(it.primary)}</td></tr>
+      ${it.secondary ? `<tr><th>${data.secondary.replace("pilot_", "")}</th><td>${fmt(it.secondary)}</td></tr>` : ""}
+    </table>
+    <div class="verdict">${v("model_right", "Model haklı")} ${v("gold_right", "Ben haklıyım")} ${v("codebook_unclear", "Kod kitabı belirsiz")}
+      <a href="/?id=${it.id}" target="_blank">Etiketimi düzelt ↗</a></div>
+    <textarea id="n_${it.id}" placeholder="Not (ör. hangi kural gerekli)"></textarea>
+    <button onclick="saveReview('${it.id}')">Kaydet</button> <span id="m_${it.id}"></span>
+  </div>`;
+}
+
+function render() {
+  document.getElementById("list").innerHTML = data.items.map(card).join("");
+  data.items.forEach(it => {
+    document.querySelector(`#c_${it.id} .text`).textContent = it.text;
+    document.getElementById(`n_${it.id}`).value = (reviews[it.id] || {}).note || "";
+  });
+  progress();
+}
+function progress() {
+  const n = data.items.filter(it => reviews[it.id] && reviews[it.id].verdict).length;
+  document.getElementById("prog").textContent = `incelenen: ${n} / ${data.items.length}`;
+}
+async function saveReview(id) {
+  const el = document.querySelector(`input[name="v_${id}"]:checked`);
+  const m = document.getElementById(`m_${id}`);
+  if (!el) { m.textContent = "bir karar seçin"; m.className = "err"; return; }
+  const body = {id, verdict: el.value, note: document.getElementById(`n_${id}`).value};
+  const r = await fetch("/api/review", {method: "POST", body: JSON.stringify(body)});
+  const res = await r.json();
+  if (!r.ok) { m.textContent = res.error; m.className = "err"; return; }
+  reviews[id] = body; m.textContent = "kaydedildi"; m.className = "ok";
+  document.getElementById(`c_${id}`).classList.add("done");
+  progress();
+}
+fetch("/api/review_data").then(r => r.json()).then(d => { data = d.data; reviews = d.reviews; render(); });
+</script>
+</body>
+</html>

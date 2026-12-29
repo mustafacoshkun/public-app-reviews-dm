@@ -1,0 +1,5 @@
+run_a,run_b,kappa_cells
+gold02_gemma31b_detailed,gold02_qwen35_4b_gptq_bs1,0.7725004415752299
+gold02_gemma31b_detailed,gold02_gemma12b_mlx8,0.8476320327224605
+gold02_qwen35_4b_gptq_bs1,gold02_gemma12b_mlx8,0.7534160745986378
+ALL_MODELS,fleiss,0.7905078182666168

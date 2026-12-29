@@ -1,0 +1,19 @@
+pair,flag,n_a,n_b,kappa,f1
+author vs coder2,mandatory_use,8,3,0.5353159851301108,0.5454545454545454
+author vs coder2,version_comparison,24,6,0.3697478991596643,0.4
+author vs coder2,feature_request,11,6,0.6940024479804159,0.7058823529411764
+author vs coder2,ambiguous,0,1,0.0,0.0
+author vs coder2,government_attitude,1,17,-0.00530578050823796,0.0
+author vs coder2,uninstall_type,7,6,0.6846669294442249,0.7692307692307692
+author vs model,mandatory_use,8,2,0.3902439024390241,0.4
+author vs model,version_comparison,24,21,0.8248248248248247,0.8444444444444444
+author vs model,feature_request,11,11,0.8075998075998074,0.8181818181818182
+author vs model,ambiguous,0,0,1.0,0.0
+author vs model,government_attitude,1,14,0.12780945991278111,0.13333333333333333
+author vs model,uninstall_type,7,4,0.7219647822057461,0.7272727272727273
+coder2 vs model,mandatory_use,3,2,0.7975708502024295,0.8
+coder2 vs model,version_comparison,6,21,0.4172494172494178,0.4444444444444445
+coder2 vs model,feature_request,6,11,0.6940024479804159,0.7058823529411764
+coder2 vs model,ambiguous,1,0,0.0,0.0
+coder2 vs model,government_attitude,17,14,0.6905621454357914,0.7096774193548386
+coder2 vs model,uninstall_type,6,4,0.7963340122199593,0.8

@@ -1,0 +1,5 @@
+gold,redirect,resolve,template,other
+redirect,20,4,0,0
+resolve,0,20,0,1
+template,2,4,49,0
+other,0,0,0,2

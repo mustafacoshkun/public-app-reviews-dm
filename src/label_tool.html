@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Altın standart etiketleme</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 980px; margin: 20px auto; padding: 0 16px; color: #222; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .progress { font-size: 14px; color: #555; }
+  .bar { height: 6px; background: #eee; border-radius: 3px; margin: 6px 0 16px; }
+  .bar > div { height: 100%; background: #2f7d4f; border-radius: 3px; width: 0; }
+  .review { font-size: 19px; line-height: 1.5; background: #f6f6f2; border-left: 4px solid #888;
+            padding: 14px 18px; margin-bottom: 18px; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid #e3e3e3; text-align: center; font-size: 14px; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.active td { background: #eef6f0; }
+  .key { color: #999; font-size: 12px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; }
+  fieldset { border: 1px solid #ddd; border-radius: 4px; padding: 6px 12px; }
+  legend { font-size: 13px; color: #555; }
+  textarea { width: 100%; height: 48px; font: inherit; font-size: 14px; }
+  .nav { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  button { font-size: 15px; padding: 7px 16px; cursor: pointer; }
+  #msg { font-size: 14px; }
+  #msg.err { display: block; width: 100%; font-size: 17px; font-weight: bold; background: #fde8ea;
+             border: 2px solid #b00020; padding: 8px 12px; border-radius: 4px; }
+  .err { color: #b00020; } .ok { color: #2f7d4f; }
+  .done-mark { color: #2f7d4f; font-weight: bold; }
+  .help { font-size: 12px; color: #777; margin-top: 18px; }
+  .irr { background: #fff4f4; }
+</style>
+</head>
+<body>
+<header>
+  <h2 style="margin:0">Etiketleme — <span id="batch"></span></h2>
+  <div class="progress"><a href="/kilavuz" target="_blank"><b>Kılavuz</b></a> · <span id="pos"></span> · etiketli: <span id="nlab"></span> <span id="state"></span></div>
+</header>
+<div class="bar"><div id="barfill"></div></div>
+
+<div class="review" id="text"></div>
+
+<table id="cats">
+  <thead><tr><th>Kategori</th><th>yok</th><th>olumlu</th><th>olumsuz</th><th>nötr</th><th>karışık</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<div class="row">
+  <label class="irr"><input type="checkbox" id="irrelevant"> <b>irrelevant</b> (ilgisiz) <span class="key">[0]</span></label>
+  <label><input type="checkbox" id="mandatory_use"> mandatory_use</label>
+  <label><input type="checkbox" id="version_comparison"> version_comparison</label>
+  <label><input type="checkbox" id="feature_request"> feature_request</label>
+  <label><input type="checkbox" id="ambiguous"> ambiguous</label>
+</div>
+<div class="row">
+  <fieldset><legend>government_attitude</legend>
+    <label><input type="radio" name="gov" value=""> yok</label>
+    <label><input type="radio" name="gov" value="positive"> olumlu</label>
+    <label><input type="radio" name="gov" value="negative"> olumsuz</label>
+  </fieldset>
+  <fieldset><legend>uninstall_type (ayrıntılı şema)</legend>
+    <label><input type="radio" name="uni" value=""> yok</label>
+    <label><input type="radio" name="uni" value="abandonment"> abandonment</label>
+    <label><input type="radio" name="uni" value="troubleshooting"> troubleshooting</label>
+  </fieldset>
+</div>
+<textarea id="note" placeholder="Not (isteğe bağlı; kod kitabı için belirsizlikler, öneriler — depoya girmez)"></textarea>
+
+<div class="nav">
+  <button id="prev">← Önceki</button>
+  <button id="save"><b>Kaydet ve ilerle →</b></button>
+  <button id="nextUn">İlk etiketsize git</button>
+  <input id="gotoId" placeholder="id (ör. fin012 veya 12)" size="16">
+  <button id="gotoBtn">Git</button>
+  <label style="font-size:14px"><input type="checkbox" id="onlyIrr"> yalnızca irrelevant olanlar arasında gez</label>
+  <span id="msg"></span>
+</div>
+
+<div class="help">
+  Klavye: <b>1-7</b> kategori satırı seç · <b>q w e r</b> seçili satıra olumlu / olumsuz / nötr / karışık ·
+  <b>x</b> seçili satırı temizle · <b>0</b> irrelevant · <b>Enter</b> kaydet ve ilerle · <b>←</b> önceki.
+  Not kutusundayken kısayollar kapalıdır. Etiket yalnızca yorum metnine göre verilir (yıldız ve uygulama gösterilmez).
+</div>
+
+<script>
+const CATS = [
+  ["system_quality", "Sistem kalitesi"], ["information_quality", "Bilgi kalitesi"],
+  ["service_quality", "Hizmet kalitesi (destek)"], ["use", "Kullanım"],
+  ["user_satisfaction", "Kullanıcı memnuniyeti"], ["net_benefits", "Net faydalar"],
+  ["underlying_service", "Temel kamu hizmeti"]];
+const SENTS = ["", "positive", "negative", "neutral", "mixed"];
+const FLAGS = ["mandatory_use", "version_comparison", "feature_request", "ambiguous"];
+let items = [], idx = 0, activeRow = 0, shownAt = Date.now();
+
+const tbody = document.querySelector("#cats tbody");
+CATS.forEach(([key, name], i) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${name} <span class="key">[${i + 1}] ${key}</span></td>` +
+    SENTS.map(s => `<td><input type="radio" name="c_${key}" value="${s}"></td>`).join("");
+  tr.onclick = () => setActive(i);
+  tr.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+    if (inp.value) document.getElementById("irrelevant").checked = false;
+  }));
+  tbody.appendChild(tr);
+});
+
+function setActive(i) {
+  activeRow = i;
+  [...tbody.rows].forEach((r, j) => r.classList.toggle("active", j === i));
+}
+function radio(name, value) {
+  const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+  if (el) el.checked = true;
+}
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : "";
+}
+
+function render() {
+  const it = items[idx], lab = it.label || {};
+  document.getElementById("text").textContent = it.text;
+  CATS.forEach(([k]) => radio(`c_${k}`, ""));
+  (lab.labels || []).forEach(x => radio(`c_${x.category}`, x.sentiment));
+  document.getElementById("irrelevant").checked = !!lab.irrelevant;
+  FLAGS.forEach(f => document.getElementById(f).checked = !!lab[f]);
+  radio("gov", lab.government_attitude || "");
+  radio("uni", lab.uninstall_type || "");
+  document.getElementById("note").value = it.note || "";
+  const n = items.filter(x => x.label).length;
+  document.getElementById("pos").textContent = `${idx + 1} / ${items.length} (${it.id})`;
+  document.getElementById("nlab").textContent = n;
+  document.getElementById("state").innerHTML = it.label ? '<span class="done-mark">✓ kayıtlı</span>' : "";
+  document.getElementById("barfill").style.width = `${100 * n / items.length}%`;
+  setActive(0);
+  shownAt = Date.now();
+}
+
+function collect() {
+  const labels = CATS.map(([k]) => ({category: k, sentiment: getRadio(`c_${k}`)}))
+                     .filter(x => x.sentiment);
+  const out = {id: items[idx].id, labels,
+    irrelevant: document.getElementById("irrelevant").checked,
+    government_attitude: getRadio("gov") || null,
+    uninstall_type: getRadio("uni") || null,
+    note: document.getElementById("note").value,
+    seconds: (Date.now() - shownAt) / 1000};
+  FLAGS.forEach(f => out[f] = document.getElementById(f).checked);
+  return out;
+}
+
+function msg(t, cls) { const m = document.getElementById("msg"); m.textContent = t; m.className = cls; }
+
+async function save() {
+  const body = collect();
+  const r = await fetch("/api/label", {method: "POST", body: JSON.stringify(body)});
+  const res = await r.json();
+  if (!r.ok) return msg(res.error, "err");
+  items[idx].label = body; items[idx].note = body.note;
+  msg("kaydedildi", "ok");
+  step(+1);
+}
+
+function inFilter(x) { return !document.getElementById("onlyIrr").checked || (x.label && x.label.irrelevant); }
+function step(d) {
+  // Filtre açıkken kaydedilen öğe artık irrelevant değilse de ileri gidebilmek için idx'ten itibaren ara
+  for (let j = idx + d; j >= 0 && j < items.length; j += d) {
+    if (inFilter(items[j])) { idx = j; render(); return; }
+  }
+  render();
+  msg(d > 0 ? "listenin sonu (filtrede başka öğe yok)" : "listenin başı", "ok");
+}
+document.getElementById("onlyIrr").onchange = () => {
+  const n = items.filter(x => x.label && x.label.irrelevant).length;
+  if (document.getElementById("onlyIrr").checked) {
+    const j = items.findIndex(inFilter);
+    if (j >= 0) { idx = j; render(); }
+    msg(`irrelevant işaretli: ${n} yorum`, "ok");
+  }
+};
+document.getElementById("save").onclick = save;
+document.getElementById("prev").onclick = () => step(-1);
+document.getElementById("nextUn").onclick = () => {
+  const j = items.findIndex(x => !x.label);
+  if (j >= 0) { idx = j; render(); } else msg("hepsi etiketli", "ok");
+};
+function gotoId() {
+  let q = document.getElementById("gotoId").value.trim().toLowerCase();
+  if (/^\d+$/.test(q)) q = items[0].id.replace(/\d+$/, "") + q.padStart(3, "0");
+  const j = items.findIndex(x => x.id === q);
+  if (j >= 0) { idx = j; render(); msg("", ""); } else msg(`bulunamadı: ${q}`, "err");
+}
+document.getElementById("gotoBtn").onclick = gotoId;
+document.getElementById("gotoId").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); gotoId(); }
+});
+document.getElementById("irrelevant").onchange = e => {
+  if (e.target.checked) CATS.forEach(([k]) => radio(`c_${k}`, ""));
+};
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" && e.target.type === "text") return;
+  const k = e.key;
+  if (k >= "1" && k <= "7") setActive(+k - 1);
+  else if ("qwer".includes(k) && k.length === 1) {
+    radio(`c_${CATS[activeRow][0]}`, SENTS["qwer".indexOf(k) + 1]);
+    document.getElementById("irrelevant").checked = false;
+  }
+  else if (k === "x") radio(`c_${CATS[activeRow][0]}`, "");
+  else if (k === "0") { const c = document.getElementById("irrelevant"); c.checked = !c.checked; c.onchange({target: c}); }
+  else if (k === "Enter") { e.preventDefault(); save(); }
+  else if (k === "ArrowLeft") document.getElementById("prev").click();
+});
+
+fetch("/api/data").then(r => r.json()).then(d => {
+  document.getElementById("batch").textContent = `${d.batch} · kod kitabı ${d.codebook_version}`;
+  items = d.items;
+  const want = new URLSearchParams(location.search).get("id");
+  const k = want ? items.findIndex(x => x.id === want) : -1;
+  const j = items.findIndex(x => !x.label);
+  idx = k >= 0 ? k : (j >= 0 ? j : 0);
+  render();
+});
+</script>
+</body>
+</html>

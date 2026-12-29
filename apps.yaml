@@ -1,0 +1,32 @@
+# Çalışma kapsamındaki uygulamalar (Google Play paket adları 2026-11-03'te doğrulandı).
+# Seçim gerekçesi ve eşik (500 yazılı yorum): notes.md
+# city yalnızca iç kullanım içindir; makalede belediyeler adlarıyla tek tek raporlanmaz.
+apps:
+  # --- Merkezi: genel / sağlık
+  - {app_id: tr.gov.saglik.MHRSMOBIL,            level: central, sector: health}
+  - {app_id: tr.gov.saglik.enabiz,               level: central, sector: health}
+  - {app_id: tr.gov.turkiye.edevlet.kapisi,      level: central, sector: general}
+  - {app_id: gov.gib.GibTvdMobil.temassizmobil,  level: central, sector: general}
+  - {app_id: tr.gov.iskur.iskurapp,              level: central, sector: general}
+  # --- Merkezi: eğitim (MEB)
+  - {app_id: tr.gov.eba.hesap,                   level: central, sector: education}
+  - {app_id: com.meb.vbsmobil,                   level: central, sector: education}
+  - {app_id: tr.gov.eba.mebi,                    level: central, sector: education}
+  - {app_id: com.meb.mebanahtar,                 level: central, sector: education}
+  - {app_id: com.meb.e_okul,                     level: central, sector: education}
+  # --- Yerel
+  - {app_id: com.belbim.istanbulkart,            level: local, sector: transport,      city: Istanbul}
+  - {app_id: com.tr.gov.ibb.istanbulsenin,       level: local, sector: general,        city: Istanbul}
+  - {app_id: com.iett.otobusumnerede,            level: local, sector: transport,      city: Istanbul}
+  - {app_id: tr.gov.ibb.ibbceptrafik,            level: local, sector: transport,      city: Istanbul}
+  - {app_id: tr.gov.ibb.yurubeistanbul,          level: local, sector: general,        city: Istanbul}
+  - {app_id: com.igdas.oim.android,              level: local, sector: infrastructure, city: Istanbul}
+  - {app_id: istanbul.iski.mobil,                level: local, sector: infrastructure, city: Istanbul}
+  - {app_id: com.ego.android,                    level: local, sector: transport,      city: Ankara}
+  - {app_id: tr.bel.ankara.baskentmobil,         level: local, sector: general,        city: Ankara}
+  - {app_id: com.bursakart.burulas,              level: local, sector: transport,      city: Bursa}
+  - {app_id: izmirbb.eshotmobile,                level: local, sector: transport,      city: Izmir}
+  - {app_id: com.izmirbb.bizizmir,               level: local, sector: general,        city: Izmir}
+  - {app_id: abbbilgiislem.abbakllkentuygulamas, level: local, sector: general,        city: Adana}
+  - {app_id: com.teksin.mersin,                  level: local, sector: general,        city: Mersin}
+  - {app_id: com.asis.estramulasim,              level: local, sector: transport,      city: Eskisehir}

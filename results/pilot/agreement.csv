@@ -1,0 +1,8 @@
+run_a,run_b,kappa_cells
+pilot_qwen38_simple,pilot_qwen38_detailed,0.9521569748295982
+pilot_qwen38_simple,pilot_gemma31b_simple,0.8674986907608732
+pilot_qwen38_simple,pilot_gemma31b_detailed,0.8840727411701009
+pilot_qwen38_detailed,pilot_gemma31b_simple,0.8648513988191625
+pilot_qwen38_detailed,pilot_gemma31b_detailed,0.8635983631803582
+pilot_gemma31b_simple,pilot_gemma31b_detailed,0.9642373617390859
+ALL_MODELS,fleiss,0.8993315362070556

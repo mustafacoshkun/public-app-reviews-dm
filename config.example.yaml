@@ -1,0 +1,54 @@
+# Örnek yapılandırma. Kopyalayın: cp config.example.yaml config.yaml
+# API anahtarları burada TUTULMAZ; ortam değişkeninden (api_key_env) okunur.
+
+endpoints:
+  evren:
+    base_url: https://evren-llmapi.ssyz.org.tr/v1
+    api_key_env: EVREN_API_KEY
+    max_parallel: 4           # yoğunlukta model başına 4 eşzamanlı istek sınırı (429)
+    tokens_per_minute: 2500000  # X-RateLimit-Limit-Tokens (2026-11-03)
+    requests_per_minute: 1200   # X-RateLimit-Limit-Requests (2026-11-03)
+    tokens_per_day: 15000000
+  vllm:
+    base_url: http://localhost:8000/v1
+    api_key_env: null
+  mlx:
+    base_url: http://MAC_IP_ADDRESS:8080/v1   # mlx-vlm sunucusu
+    api_key_env: null
+
+models:
+  qwen:
+    evren: qwen3.8-flash-next
+    mlx: MLX_MODEL_ID         # Qwen3.5-9B 8-bit (doğrulanacak)
+    vllm: VLLM_MODEL_ID       # Qwen3.5-4B AWQ 4-bit (doğrulanacak)
+  gemma:
+    evren: gemma-4-31b
+    mlx: MLX_MODEL_ID         # gemma-4-12B-it 8-bit (doğrulanacak)
+    vllm: VLLM_MODEL_ID       # Gemma 4 E4B (doğrulanacak)
+  other:
+    arbiter: glm-5.3
+    ocr: dots-ocr
+    embedding: qwen3-embedding-8b
+    decision: laya
+
+generation:
+  temperature: 0
+  seed: 42
+  thinking: false
+  reviews_per_request: 25
+
+paths:
+  raw_db: data/raw/reviews.sqlite
+  raw_responses: data/raw/llm_responses
+  images: data/raw/images
+
+collection:
+  sleep_seconds: 1.5
+  max_retries: 5
+  backoff_base_seconds: 4
+  min_reviews: 1000
+  lang: tr
+  country: tr
+
+privacy:
+  hash_salt_env: REVIEWER_HASH_SALT   # kullanıcı adı/kimlik tuzlu hash için

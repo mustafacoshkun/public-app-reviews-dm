@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Etiketleme kılavuzu (v0.3)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 880px; margin: 24px auto; padding: 0 18px; color: #222; line-height: 1.55; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin-top: 30px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f3ef; }
+  code, kbd { background: #f0f0ec; border: 1px solid #ddd; border-radius: 3px; padding: 0 5px; font-size: 14px; }
+  .ex { background: #f6f6f2; border-left: 4px solid #888; padding: 8px 14px; margin: 6px 0; }
+  .note { background: #eef6f0; border-left: 4px solid #2f7d4f; padding: 10px 14px; margin: 10px 0; }
+  .warn { background: #fff4e0; border-left: 4px solid #c77700; padding: 10px 14px; margin: 10px 0; }
+  .new { background: #2f7d4f; color: #fff; border-radius: 3px; padding: 0 5px; font-size: 12px; vertical-align: middle; }
+  ol li, ul li { margin-bottom: 5px; }
+  .top { font-size: 14px; }
+  .toc a { margin-right: 12px; }
+</style>
+</head>
+<body>
+<p class="top"><a href="/">← Etiketleme sayfasına dön</a></p>
+<h1>Etiketleme kılavuzu</h1>
+<p>Kod kitabı <b>v0.3</b> · <span class="new">YENİ</span> işaretli yerler sık karışan, özellikle dikkat edilecek kurallardır.</p>
+<p class="toc"><a href="#ne">1. Ne yapıyoruz</a><a href="#adim">2. Adım adım</a><a href="#sira">3. Karar sırası</a>
+<a href="#kat">4. Kategoriler</a><a href="#isaret">5. İşaretler</a><a href="#tuzak">6. Sık karışanlar</a><a href="#klavye">7. Klavye</a></p>
+
+<h2 id="ne">1. Ne yapıyoruz, neden?</h2>
+<div class="note">
+Bu etiketler <b>altın standart</b> olarak kullanılacak: modellerin ve kodlayıcıların uyumu bunlarla ölçülecek.
+Başka hiçbir kodlayıcının veya modelin etiketini görmüyorsunuz (kör etiketleme); kararlarınızı bağımsız verin.
+Kategorilerin yanında <b>işaretleri de</b> mutlaka dolduruyoruz.
+</div>
+<ul>
+  <li>Yalnızca <b>yorum metnine</b> bakın. Yıldız ve uygulama adı bilerek gizli.</li>
+  <li>Açıkça yazılmayan bir şeyi eklemeyin; tahmin yürütmeyin.</li>
+  <li>Emin olmadığınız yorumda kararı yine verin, <b>not kutusuna</b> kısa bir not düşün. Sonra birlikte bakarız.</li>
+  <li><b>Acele yok:</b> yorum başına 15-20 saniye ayırın; her yorumda işaret listesine bakın. Kayıt anında diske yazılır, istediğiniz an bırakıp devam edebilirsiniz.</li>
+</ul>
+
+<h2 id="adim">2. Diğer bilgisayarda adım adım</h2>
+<ol>
+  <li>Tarayıcıda <code>http://&lt;sunucu-ip&gt;:8765/</code> adresini açın. Üstte <b>“kod kitabı v0.3”</b> yazmalı.</li>
+  <li>Bu kılavuzu ayrı bir sekmede açık tutun (sayfadaki <b>Kılavuz</b> bağlantısı).</li>
+  <li>Yorumu okuyun → aşağıdaki <a href="#sira">karar sırasını</a> uygulayın.</li>
+  <li>Değindiği her kategorinin satırında duyguyu seçin (olumlu / olumsuz / nötr / karışık). Değinmediği satırlar “yok”ta kalır.</li>
+  <li>Hiçbir kategoriye girmiyorsa yalnızca <b>irrelevant</b>'ı işaretleyin.</li>
+  <li><a href="#isaret">İşaret kontrol listesine</a> bakın, uyanları işaretleyin.</li>
+  <li><b>Kaydet ve ilerle</b> (<kbd>Enter</kbd>). Kaydedilemezse ekranın üstünde <b>kırmızı uyarı</b> çıkar; okuyup düzeltin.</li>
+  <li>Bir yoruma geri dönmek için <kbd>←</kbd> veya üstteki kutuya numarayı yazıp <b>Git</b> (ör. <code>12</code> → fin012).</li>
+  <li>Bitince sayfanın üstündeki sayaç tüm yorumları etiketli göstermeli.</li>
+</ol>
+
+<h2 id="sira">3. Her yorumda karar sırası</h2>
+<ol>
+  <li><b>Hiç değerlendirme var mı?</b> Anlamsız, konu dışı, değerlendirme bildirmeyen emoji → <b>irrelevant</b>, bitti.
+    <br><span class="new">YENİ</span> Kısa da olsa yargı bildiriyorsa irrelevant <b>değil</b>: “Boş”, “Süper”, “❤️”, “Bu ne IQ”, kısa sövgü → <b>Kullanıcı memnuniyeti</b>.</li>
+  <li><b>Uygulamanın kendisinden mi şikâyet/övgü?</b> (açılma, giriş, hata, hız, arayüz, uygulama içi işlem) → <b>Sistem kalitesi</b>.</li>
+  <li><b>Gösterilen bilgiden mi?</b> (yanlış, eksik, güncel değil, içerik) → <b>Bilgi kalitesi</b>.</li>
+  <li><b>Uygulama kusursuz çalışsaydı bu şikâyet yine olur muydu?</b> Evetse → <b>Temel kamu hizmeti</b>. <span class="new">YENİ</span></li>
+  <li><b>Kurumun desteğinden mi?</b> (cevap vermiyorlar, çözdüler) → <b>Hizmet kalitesi</b>.</li>
+  <li><b>Somut bir kazanç/kayıp var mı?</b> (kolaylık, zaman, faydalı, ne gereği var) → <b>Net faydalar</b>.</li>
+  <li><b>Kullanmaya devam / bırakma / tavsiye / “yüklemeyin” var mı?</b> → <b>Kullanım</b>.</li>
+  <li><b>Açık bir genel yargı var mı?</b> (harika, berbat, rezalet, memnunum, teşekkürler, sövgü, ❤️) → ayrıca <b>Kullanıcı memnuniyeti</b>.</li>
+  <li><b>İşaretlere bakın</b> (5. bölüm).</li>
+</ol>
+<p>Birden fazla basamak tutabilir; tutan her kategoriyi etiketleyin.</p>
+
+<h2 id="kat">4. Kategoriler</h2>
+
+<h3>Sistem kalitesi — uygulamanın kendisi</h3>
+<p>Açılmıyor, çöküyor, yavaş, hata veriyor, giriş/şifre/biyometri sorunu, arayüz, kullanım kolaylığı, güncelleme sorunu.
+<span class="new">YENİ</span> Giriş yapamamak, açılmaması ve <b>uygulama içi işlemin</b> (ödeme, bakiye yükleme, kayıt) gerçekleşmemesi
+<b>her zaman</b> sistem kalitesidir; kurum adı geçse bile temel hizmet eklenmez.</p>
+<div class="ex">“e-Nabız'a giremiyorum.” → Sistem: <b>olumsuz</b> (temel hizmet değil)</div>
+<div class="ex">“Parayı çok bekletiyor, online yüklemiyor.” → Sistem: <b>olumsuz</b></div>
+<div class="ex">“Çok pratik ve kullanışlı.” → Sistem: <b>olumlu</b></div>
+
+<h3>Bilgi kalitesi — gösterilen veri ve içerik</h3>
+<p>Yanlış, eksik, güncel değil, sonuç görünmüyor; EBA/MEBİ'de ders içeriği. Ekran hiç açılmıyorsa bu bilgi değil sistem sorunudur.</p>
+<div class="ex">“Her gün 5000 adım atıyorum, hâlâ 0 gösteriyor.” → Bilgi: <b>olumsuz</b></div>
+<div class="ex">“Burada yayınlanan işler gerçek işler.” → Bilgi: <b>olumlu</b> (içeriğin doğruluğu)</div>
+
+<h3>Hizmet kalitesi — kurumun desteği</h3>
+<p>Geri bildirime yanıt, çağrı merkezi, destek hattı, sorun çözme.</p>
+<div class="ex">“Defalarca yazdım, hiçbir dönüş olmadı.” → Hizmet: <b>olumsuz</b></div>
+
+<h3>Kullanım — kullanma davranışı ve niyeti</h3>
+<p>Her gün kullanıyorum, sildim/bıraktım, artık kullanmıyorum, zorunlu olduğu için kullanıyorum, tavsiye ederim, yüklemeyin, kimse kullanmıyor.
+<span class="new">YENİ</span> Güncelleme, indirme ya da sorunu çözmek için silip yükleme <b>denemesi</b> kullanım değildir.</p>
+<div class="ex">“Çok beğendim, tavsiye ederim.” → Memnuniyet: <b>olumlu</b> · Kullanım: <b>olumlu</b></div>
+<div class="ex">“Kullanışsız, kesinlikle yüklemeyin.” → Sistem: <b>olumsuz</b> · Kullanım: <b>olumsuz</b></div>
+<div class="ex">“Silip yeniden yükledim, yine hata veriyor.” → Sistem: <b>olumsuz</b> · uninstall_type: <b>troubleshooting</b> (kullanım <b>yok</b>)</div>
+
+<h3>Kullanıcı memnuniyeti — açık genel yargı</h3>
+<p>Harika, berbat, rezalet, memnunum, beğendim, teşekkürler, boş, sövgü, değerlendirme bildiren emoji (❤️ 😍 👎).
+<span class="new">YENİ</span> Yalnızca böyle bir yargı <b>açıkça</b> varsa eklenir. Sadece şikâyet varsa (“giriş yapamıyoruz, düzeltin”) memnuniyet eklenmez;
+şikâyete “berbat”, “rezalet” ya da sövgü eşlik ediyorsa eklenir.</p>
+<div class="ex">“Teşekkürler.” → Memnuniyet: <b>olumlu</b></div>
+<div class="ex">“Uygulamaya giriş yapamıyoruz, düzeltin artık şunu.” → yalnızca Sistem: <b>olumsuz</b></div>
+<div class="ex">“Berbat, sürekli hata veriyor.” → Sistem: <b>olumsuz</b> · Memnuniyet: <b>olumsuz</b></div>
+<div class="ex">“Çok güzel düzenlemeler olmuş, harika.” → Sistem: <b>olumlu</b> · Memnuniyet: <b>olumlu</b></div>
+
+<h3>Net faydalar — somut kazanç veya kayıp</h3>
+<p>Zaman/para tasarrufu, sıra beklememe, evden halletme, kolaylık sağlıyor, faydalı, önemli; ya da “bu uygulamanın ne gereği var”.</p>
+<div class="ex">“Büyük bir kolaylık.” → Net fayda: <b>olumlu</b></div>
+<div class="ex">“Faydalı bir uygulama, yararını gördüm 😍” → Net fayda: <b>olumlu</b> · Memnuniyet: <b>olumlu</b></div>
+<div class="ex">“Randevu için tarayıcıya yönlendiriyor, bu uygulamanın ne gereği var?” → Sistem: <b>olumsuz</b> · Net fayda: <b>olumsuz</b></div>
+
+<h3>Temel kamu hizmeti — uygulamanın arkasındaki hizmet <span class="new">DARALDI</span></h3>
+<p>Randevu kapasitesi, sağlık personeli, vergi/ceza miktarı, otobüs sıklığı, ücret tarifesi, eğitim politikası.
+Ölçüt: <b>uygulama kusursuz çalışsaydı bu şikâyet yine olur muydu?</b> Evetse temel hizmet; hayırsa sistem veya bilgi kalitesi.
+Bu kategori sık gereğinden fazla kullanılır; şüphede kalırsanız sistem kalitesini seçip <code>ambiguous</code> işaretleyin.</p>
+<div class="ex">“Ortopediye bir ay sonraya randevu var.” → Temel hizmet: <b>olumsuz</b></div>
+<div class="ex">“Öğrenci olmama rağmen kartımdan tam ücret çekiliyor.” → Temel hizmet: <b>olumsuz</b></div>
+<div class="ex">“Hastane arıyorum, dönüyor dönüyor hata oluştu diyor.” → Sistem: <b>olumsuz</b> (hata mesajı var; yalnızca “randevu yok” olsaydı temel hizmet)</div>
+
+<h3>Duygu</h3>
+<table>
+  <tr><th>Etiket</th><th>Anlamı</th></tr>
+  <tr><td><b>olumlu</b></td><td>O kategoriye yönelik olumlu değerlendirme</td></tr>
+  <tr><td><b>olumsuz</b></td><td>Olumsuz değerlendirme, şikâyet</td></tr>
+  <tr><td><b>nötr</b></td><td>Değerlendirme yok: yalnızca bilgi, soru veya öneri</td></tr>
+  <tr><td><b>karışık</b></td><td><i>Aynı</i> kategoride hem olumlu hem olumsuz</td></tr>
+</table>
+<div class="ex">“Web servis hatası veriyor ama NFC desteği oturmuş.” → Sistem: <b>karışık</b></div>
+<p>Farklı kategorilerde farklı duygu “karışık” değildir; iki ayrı etikettir (“harika ama giriş yapamıyorum” → Memnuniyet olumlu + Sistem olumsuz).</p>
+
+<h2 id="isaret">5. İşaret kontrol listesi <span class="new">ARTIK MUTLAKA</span></h2>
+<div class="warn">İşaretler kolayca atlanır. Bu yüzden her yorumda bu listeyi
+hızlıca gözden geçirin. İşaretler kategorilerden bağımsızdır: koşul metinde varsa ekleyin.</div>
+<table>
+  <tr><th>İşaret</th><th>Metinde şu varsa</th><th>Örnek</th></tr>
+  <tr><td><code>version_comparison</code></td><td>Eski sürüm / eski sistem / “güncellemeden sonra” / “eskiden çalışıyordu”</td>
+      <td>“Son güncellemeden sonra açılmıyor.” · “Eski sürümde o sekme vardı, kaldırdılar.”</td></tr>
+  <tr><td><code>feature_request</code></td><td>Yeni bir özellik, buton, seçenek isteniyor. Ayrıca Sistem: öneri tonundaysa <b>nötr</b>, şikâyet tonundaysa <b>olumsuz</b></td>
+      <td>“QR kod yenileme butonu yerleştirin.” · “Detaylı su kullanımını görebilmeliyiz.”</td></tr>
+  <tr><td><code>government_attitude</code></td><td>Uygulamadan bağımsız devlete, hükümete, bakanlığa, belediyeye, başkana genel övgü (olumlu) veya yergi (olumsuz)</td>
+      <td>“Devletimiz var olsun.” → olumlu · “Helal olsun başkan.” → olumlu · “Bu devletin yaptığı hiçbir şeyden bir halt olmaz.” → olumsuz</td></tr>
+  <tr><td><code>mandatory_use</code></td><td>Kullanmanın zorunlu olduğu söyleniyor</td><td>“Zorunlu olmasa yüklemem.” · “Mecburen kullanıyoruz.”</td></tr>
+  <tr><td><code>uninstall_type</code></td><td>Silme/kaldırma geçiyorsa: bırakmak için → <i>abandonment</i>; sorunu çözmek için → <i>troubleshooting</i></td>
+      <td>“Sildim, bir daha yüklemem.” → abandonment · “Silip yükledim, yine açılmıyor.” → troubleshooting</td></tr>
+  <tr><td><code>ambiguous</code></td><td>Kategoriden gerçekten emin değilsiniz (özellikle sistem ↔ temel hizmet)</td><td>—</td></tr>
+</table>
+
+<h2 id="tuzak">6. Sık karışan ayrımlar</h2>
+<ul>
+  <li><b>“Kolay”:</b> uygulamayı <i>kullanmak</i> kolay → Sistem; <i>işi görmek</i> kolaylaştı → Net fayda.</li>
+  <li><b>“Ulaşamıyorum”:</b> ekrana/özelliğe ulaşamıyor → Sistem; kuruma/destek hattına ulaşamıyor → Hizmet.</li>
+  <li><b>Giriş/açılmama</b> → hep Sistem (kurum adı geçse de). <span class="new">YENİ</span></li>
+  <li><b>Şikâyet + memnuniyet:</b> memnuniyeti yalnızca açık yargı/sövgü varsa ekleyin; şikâyetten çıkarım yapmayın. <span class="new">YENİ</span></li>
+  <li><b>Güncelleme/indirme denemesi</b> → Kullanım değil. <span class="new">YENİ</span></li>
+  <li><b>Kısa yargı ve anlamlı emoji</b> → Memnuniyet, irrelevant değil. <span class="new">YENİ</span></li>
+  <li><b>Yazılmayanı eklemeyin.</b></li>
+</ul>
+
+<h2 id="klavye">7. Klavye kısayolları</h2>
+<table>
+  <tr><td><kbd>1</kbd>–<kbd>7</kbd></td><td>Kategori satırını seç</td></tr>
+  <tr><td><kbd>q</kbd> <kbd>w</kbd> <kbd>e</kbd> <kbd>r</kbd></td><td>Seçili satıra olumlu / olumsuz / nötr / karışık</td></tr>
+  <tr><td><kbd>x</kbd></td><td>Seçili satırı temizle</td></tr>
+  <tr><td><kbd>0</kbd></td><td>irrelevant</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td>Kaydet ve ilerle</td></tr>
+  <tr><td><kbd>←</kbd></td><td>Önceki yorum</td></tr>
+</table>
+<p>Not kutusundayken kısayollar kapalıdır. Fareyle seçim de olur.</p>
+<p>Her yoruma harcanan süre otomatik ölçülür (insan ve model maliyetini karşılaştırmak için). Uzun mola vermeden önce kaydedin.</p>
+<p class="top"><a href="/">← Etiketleme sayfasına dön</a></p>
+</body>
+</html>

@@ -1,0 +1,182 @@
+group,city,query,appId,title,developer,installs,realInstalls,score,ratings,reviews,version,updated,developerEmail_domain
+central,,e-Devlet Kapısı,com.tmob.AveaOIM,Türk Telekom,TT Mobil İletişim Hizmetleri A.Ş.,50.000.000+,79203133,4.314333,2436989.0,658459.0,11.2.0,15 Eki 2026,turktelekom.com.tr
+central,,e-Devlet Kapısı,trendyol.com,Trendyol - Online Alışveriş,Trendyol,100.000.000+,159311644,4.4603324,2373839.0,655497.0,Varies with device,27 Eki 2026,trendyol.com
+central,,EBA,com.classdojo.android,ClassDojo: Sınıf ve Ev,ClassDojo,50.000.000+,53635510,4.5829005,1350523.0,2979.0,9.8.0,30 Eki 2026,classdojo.com
+central,,e-Devlet Kapısı,com.sahibinden,sahibinden #AlSatKiralaKeşfet,sahibinden.com,50.000.000+,78474580,4.4087663,1206071.0,308128.0,5.37.0,27 Eki 2026,sahibinden.com
+central,,MHRS,com.pozitron.iscep,İşCep: Bankacılık & Finans,Türkiye İş Bankası A.Ş.,10.000.000+,45658468,4.1456013,992407.0,304386.0,Varies with device,27 Eyl 2026,isbank.com.tr
+central,,MHRS,com.ziraat.ziraatmobil,Ziraat Mobil,T.C. Ziraat Bankası A.Ş.,50.000.000+,78213859,4.2991223,764527.0,197270.0,Varies with device,31 Eki 2026,ziraatbank.com.tr
+central,,e-Devlet Kapısı,tr.gov.saglik.MHRSMOBIL,MHRS,T.C. SAĞLIK BAKANLIĞI,10.000.000+,45583885,4.4166265,562697.0,140547.0,2.4.20,16 Eki 2026,saglik.gov.tr
+central,,EBA,com.udemy.android,Udemy - Online Kurslar,Udemy,10.000.000+,43565587,4.5094275,514078.0,6488.0,9.73.0,12 Eki 2026,udemy.com
+central,,e-Nabız,tr.gov.eba.hesap,EBA,Eğitim Bilişim Ağı (EBA),10.000.000+,41374842,2.7416756,416082.0,191181.0,4.0.15,27 Eki 2026,gmail.com
+central,,EBA,com.meb.vbsmobil,MEB E-OKUL VBS,T.C. Milli Eğitim Bakanlığı,50.000.000+,59032885,2.2325516,357271.0,135938.0,3.3.2,19 Haz 2026,meb.gov.tr
+central,,e-Devlet Kapısı,tr.gov.saglik.enabiz,e-Nabız,T.C. SAĞLIK BAKANLIĞI,50.000.000+,54600849,3.3559813,234630.0,67650.0,4.1.0,22 Eyl 2026,saglik.gov.tr
+central,,SGK,com.Slack,Slack,SLACK TECHNOLOGIES L.L.C.,50.000.000+,51319482,4.5808825,225788.0,279.0,26.10.40.0,26 Eki 2026,slack.com
+central,,e-Nabız,tr.gov.turkiye.edevlet.kapisi,e-Devlet Kapısı,T.C. Cumhurbaşkanlığı Siber Güvenlik Başkanlığı,100.000.000+,114317116,3.860306,218793.0,53361.0,2026.10.5070,18 Eki 2026,turkiye.gov.tr
+central,,MEBİ,de.knowunity.app,Knowunity: AI Ders Asistanı,Knowunity,10.000.000+,24577334,4.6727805,198830.0,14131.0,6.45.0,2 Kas 2026,knowunity.com
+central,,PTT,com.pttem.epttavm,pttavm - Online Alışveriş,Pttem A.Ş.,5.000.000+,5359363,4.598777,141275.0,13938.0,4.26.1,28 Eki 2026,pttem.com
+central,,Gelir İdaresi GİB,com.solidict.ebebek,ebebek Anne & Bebek Alışveriş,ebebek Mağazacılık A.Ş.,5.000.000+,9253258,4.408755,84787.0,14770.0,5.4.4.9,26 Eki 2026,ebebek.com
+central,,Hazır Beyan,gov.gib.GibTvdMobil.temassizmobil,GİB,Gelir İdaresi Başkanlığı,5.000.000+,6339887,4.257005,54878.0,14934.0,Varies with device,9 Eki 2026,gelirler.gov.tr
+central,,SGK,net.arox.vakifemeklilik,Türkiye Sigorta Mobil,Türkiye Sigorta ve Türkiye Hayat Emeklilik,1.000.000+,4485847,4.6091413,48027.0,11487.0,5.7.3,24 Eyl 2026,turkiyesigorta.com.tr
+central,,Hayat Eve Sığar,com.sikayetvar.app,Şikayetvar,Şikayetvar,500.000+,787370,4.7605767,42300.0,4233.0,0.10.34,28 Ağu 2026,sikayetvar.com
+central,,EBA,tr.gov.eba.mebi,MEBİ,OGM Materyal,1.000.000+,4093081,4.6494284,36620.0,14063.0,1.0.22,10 May 2026,meb.gov.tr
+central,,MEBİ,com.pakodemy,Pakodemy: YKS LGS KPSS,TOS Analytics,1.000.000+,1927401,4.5764656,23688.0,9648.0,88.0.141,23 Eki 2026,pakodemy.com
+central,,SGK,tr.gov.iskur.iskurapp,İŞKUR Mobil,Turkiye İş Kurumu,5.000.000+,5243068,4.765625,19574.0,2031.0,1.5.0,11 Eki 2026,iskur.gov.tr
+central,,e-Nabız,com.reflectio.io,"Pulsebit: Nabız, kalp monitörü",Golden Gate Media,1.000.000+,2192116,3.2535212,17407.0,14.0,5.14.10,19 Ağu 2026,goldengatemediaenterprise.com
+central,,MEBİ,com.morpa.kampus,Morpa Kampüs,Morpa Kultur Yayinlari,1.000.000+,3547226,3.6484802,15872.0,7566.0,Varies with device,,morpakampus.com
+central,,Hayat Eve Sığar,com.app.sefamerve,Sefamerve: Tesettür Giyim,sefamerve.com,1.000.000+,4920110,3.0578947,14517.0,4192.0,11.0.7,27 Eki 2025,sefamerve.com
+central,,ÖBA öğretmen,com.evrakcepte,Öğretmen Evrak,Eduson Y.,500.000+,817734,4.430839,8843.0,2178.0,2027.5.0,30 Eki 2026,ogretmenevrak.com
+central,,Gelir İdaresi GİB,com.mobisoft.beymen,Beymen: Lüks Moda ve Yaşam,BEYMEN PERAKENDE VE TEKSTIL YATIRIMLARI A.Ş.,1.000.000+,4134267,4.233496,8618.0,774.0,3.38.3,27 Eki 2026,beymen.com
+central,,e-Okul VBS,com.meb.mebanahtar,MEB Ajanda,T.C. Milli Eğitim Bakanlığı,1.000.000+,1747408,1.443038,7838.0,4083.0,3.0.11,12 Eki 2026,meb.gov.tr
+central,,e-Okul VBS,com.meb.e_okul,e-Okul Öğretmen,T.C. Milli Eğitim Bakanlığı,1.000.000+,2785806,1.8131868,6522.0,3172.0,Varies with device,,meb.gov.tr
+central,,Gelir İdaresi GİB,com.faprika.haydigiy,Haydigiy,HAYDİGİY,1.000.000+,1742292,4.0068808,4347.0,1745.0,2.4.10,27 Eki 2026,haydigiy.com
+central,,Hazır Beyan,edu.boun.rasathane,Rasathane,Boğaziçi Üniversitesi,1.000.000+,3691835,3.6224189,3376.0,1509.0,1.0.10,10 Haz 2025,boun.edu.tr
+central,,MEBİ,tr.gov.eba.ogmmateryalsoru,OGM Materyal Soru Bankası,OGM Materyal,500.000+,960383,2.7813954,2178.0,1074.0,36.0.2,3 Eki 2026,meb.gov.tr
+central,,Gelir İdaresi GİB,tr.gov.osym.gis.android,ÖSYM Görevli İşlemleri Sistemi,"T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",500.000+,624899,3.6458333,1868.0,679.0,2.2.14,28 Eyl 2026,osym.gov.tr
+central,,ÖSYM,com.kpss.kpsscepkitabi,KPSS-AGS Cep Kitabı (2026),Fiaboo Go Studio,100.000+,188204,4.8742514,1667.0,428.0,1.0.61,6 Eki 2026,gmail.com
+central,,e-Devlet Kapısı,tr.gov.turkiye.belgedogrulama,e-Devlet Belge Doğrulama,T.C. Cumhurbaşkanlığı Siber Güvenlik Başkanlığı,1.000.000+,1006000,3.4554455,1388.0,350.0,2.0.1.7,31 Ara 2025,turkiye.gov.tr
+central,,Hayat Eve Sığar,com.bakanlik112.mobil.ng112mobil,HAYAT 112 Acil,İçişleri Bakanlığı,500.000+,537204,3.0820897,1329.0,841.0,1.0.8,13 Ağu 2026,icisleri.gov.tr
+central,,PTT,com.pttbankmobile,PttBank,T.C. Posta ve Telgraf Teşkilati Genel Müdürlüğü,500.000+,819594,3.9444444,1245.0,623.0,1.34.1,30 Eyl 2026,ptt.gov.tr
+central,,PTT,com.ptt.uets,UETS PTT,T.C. Posta ve Telgraf Teşkilati Genel Müdürlüğü,50.000+,99829,4.6634617,939.0,112.0,1.0.24,31 Tem 2026,ptt.gov.tr
+central,,PTT,com.ptt.union,Ptt Mobil,T.C. Posta ve Telgraf Teşkilati Genel Müdürlüğü,500.000+,845883,3.08,680.0,377.0,1.9.2,2 Eki 2026,ptt.gov.tr
+central,,EBA,tr.gov.eba.dilim,DİLİM-MEB,Eğitim Bilişim Ağı (EBA),100.000+,387291,3.28,572.0,415.0,1.0.8,13 Ağu 2026,eba.gov.tr
+central,,Hayat Eve Sığar,com.health.elra,Elra Sağlık: Online Doktor,Global Bilgisayar ve Kontrol Sistemleri,500.000+,817598,3.93,550.0,323.0,1.0.157,14 Eki 2026,elra.health
+central,,e-Okul VBS,org.evokulu.app,Ev Okulu App,Ev Okulu Derneği,50.000+,78870,4.42,426.0,228.0,1.3.3,28 Tem 2026,gmail.com
+central,,e-Okul VBS,com.siberuzay.okulaile,OkulAile Öğrenci Takip Sistemi,SiberUzay Teknolojileri A.Ş.,100.000+,157849,3.53,395.0,154.0,Varies with device,,siberuzay.com
+central,,e-Nabız,tr.gov.saglik.enabizeimza,e-Nabız e-İmza,T.C. SAĞLIK BAKANLIĞI,100.000+,332277,3.58,338.0,135.0,1.0,25 Eki 2019,saglik.gov.tr
+central,,EBA,tr.gov.hemba.mobil,HEMBA,Eğitim Bilişim Ağı (EBA),100.000+,159163,2.55,236.0,161.0,1.1.1,26 Ağu 2024,gmail.com
+central,,Hazır Beyan,com.arin.arin,Arın - İslami Yaşam Asistanı,Panthera Studio,5.000+,8020,4.712871,138.0,19.0,Varies with device,,gmail.com
+central,,e-Devlet Kapısı,tr.gov.turkiye.edevlet.engelsizcagri,e-Devlet Engelsiz Çağrı,T.C. Cumhurbaşkanlığı Siber Güvenlik Başkanlığı,10.000+,24588,4.36,111.0,16.0,1.1.46,15 Eyl 2026,assistt.com.tr
+central,,MEB E-Okul,com.mebimes.app,MEB-IMES,T.C. Milli Eğitim Bakanlığı,50.000+,68628,1.92,105.0,43.0,Varies with device,,meb.gov.tr
+central,,ÖSYM,tr.gov.osym.tryos,ÖSYM TR-YÖS,"T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",10.000+,45314,2.195122,91.0,17.0,1.0.8,10 Ağu 2026,osym.gov.tr
+central,,PTT,com.ptt.akilliesnaf,Ptt Akıllı Esnaf,T.C. Posta ve Telgraf Teşkilati Genel Müdürlüğü,10.000+,43954,3.313253,87.0,36.0,3.0.0,2 Eki 2026,ptt.gov.tr
+central,,ÖSYM,com.kpsshazirlan.app,KPSS 2026 Hazırlan Soru & Kart,munirberkbabal,1.000+,3158,4.7901235,81.0,9.0,1.0.42,10 Eyl 2026,gmail.com
+central,,PTT,com.pttakademiproject,Ptt Akademi,T.C. Posta ve Telgraf Teşkilati Genel Müdürlüğü,10.000+,35459,3.3181818,44.0,10.0,Varies with device,,ptt.gov.tr
+central,,MEB E-Okul,tr.gov.meb.mebim,Mebim,T.C. Milli Eğitim Bakanlığı,10.000+,25568,3.6046512,43.0,23.0,2.6.3,4 Ağu 2026,gmail.com
+central,,e-Okul VBS,com.ilk.plus,ilkSMS | e-Okul SMS Sistemi,VATANSOFT,10.000+,43357,4.219512,41.0,20.0,2.2.2,23 Eki 2026,yahoo.com
+central,,Hazır Beyan,com.ferisoft.yerimhazir.app,Yerim Hazır,Yerim Hazır Yazılım A.Ş.,10.000+,13312,3.7727273,22.0,13.0,4.8.0,26 Eyl 2026,yerimhazir.com
+central,,ÖBA öğretmen,btkurumsal.ysryldz.kresogretmen,Okuldan Öğretmen,BT Kurumsal Bilgi Sistemleri,1.000+,3543,4.1904764,21.0,3.0,Varies with device,,okuldan.com.tr
+central,,ÖSYM,com.bayraktar.kpsstest,KPSS Soru Çöz & Deneme,QuizMasterGroup,5.000+,6310,3.9473684,19.0,3.0,2.6.1,26 Ağu 2026,quizmastergroup.com
+central,,Gelir İdaresi GİB,com.kucukakarsu.moneyismoney,GeldiGitti: Bütçe & Yatırım,DataPlenus,100+,380,4.6666665,15.0,13.0,1.0.21,13 Eki 2026,gmail.com
+central,,Hazır Beyan,com.mmucteba.hazirlan,Hazırlan – TUS Hazırlık,Abdurrezak Efe,1.000+,1899,3.1666667,12.0,5.0,Varies with device,,hazirlan.ai
+central,,Gelir İdaresi GİB,ch.gibz,GIBZ,Gisler Peter,1.000+,1430,,,,Varies with device,,gibz.ch
+central,,Gelir İdaresi GİB,com.a15084546830905784059,GIB® Plasterboard,Winstone Wallboards,5.000+,9562,,,,9.1.2,30 Oca 2025,gib.co.nz
+central,,Hazır Beyan,com.edux.hazirliq,Hazırlıq,Ramil Azizli,100+,363,,,,Varies with device,,gmail.com
+central,,Hazır Beyan,wiki.beyan.akyyev,Beyan,Akyyev Ahmet,100+,296,,,,Varies with device,,gmail.com
+central,,EBA,com.ebana.app,Ebana,Ebana,1.000+,3524,,,,Varies with device,,ebana.sa
+central,,ÖBA öğretmen,com.ogretmenol.app,ÖğretmenimOl,ZDN Teknoloji,50+,80,,,,Varies with device,,ogretmenimol.com
+central,,ÖBA öğretmen,systems.hotech.litepms.oe,Öğretmenevleri Ön Büro,Hotech,500+,655,,,,Varies with device,,hotech.systems
+central,,ÖBA öğretmen,com.guavatechnologies.oba,Oba,Guava Technologies Limited,500+,802,,,,Varies with device,,oba.co.zm
+central,,SGK,com.sgkcollections,SGK Collections,SGK Collections,10.000+,10887,,,,Varies with device,,sgkcollections.com
+central,,SGK,com.instalaxmi.kaygaonkar,SGK e-GOLD,InstaLaxmi,5.000+,8158,,,,Varies with device,,instalaxmi.com
+central,,SGK,com.fast.sgk,Fast SGK,FAST YAZILIM VE DANIŞMANLIK HİZMETLERİ LTD. ŞTİ.,1+,4,,,,Varies with device,,fastyazilim.com
+central,,ÖSYM,com.kais.kpss.onlisans,KPSS Önlisans 2026 Deneme,KPSS Proaktif,1.000+,3764,,,,Varies with device,,kpssproaktif.com
+central,,ÖSYM,com.kpss.sorubankasi,KPSS 2026 Soru Bankası,Şato Yazılım,1.000+,1466,,,,Varies with device,,gmail.com
+central,,PTT,com.cisco.ptt,PTT,"Cisco Systems, Inc.",1.000+,2454,,,,Varies with device,,cisco.com
+central,,PTT,globalptt.pro.wr,Global-PTT,GLOBAL-PTT,10.000+,15087,,,,Varies with device,,global-ptt.com
+local,Adana,Adana su,ru.yandex.taxi,Yandex Go: Şehrindeki taksi,Mikromobilnost LLC Belgrade,100.000.000+,189889484,4.8817525,14732400.0,5586.0,5.98.5,30 Eki 2026,go.yandex.com
+local,Adana,Adana su,id.dana,DANA Indonesia Digital Wallet,PT Espay Debit Indonesia Koe,100.000.000+,260677061,4.6,10958818.0,147.0,2.150.1,30 Eki 2026,dana.id
+local,Adana,Adana su,com.ykb.android,Yapı Kredi Mobil,Yapı ve Kredi Bankası A.Ş.,10.000.000+,45372685,4.718474,2984710.0,509054.0,4.0.73,21 Eki 2026,yapikredi.com.tr
+local,Adana,Adana su,com.gojek.gopay,"GoPay: Transfer, Bayar, QRIS",PT. GoTo Gojek Tokopedia Tbk,100.000.000+,116886653,4.42,2113116.0,28.0,2.21.3,27 Eki 2026,gopay.co.id
+local,Adana,Adana Büyükşehir Belediyesi,tr.gov.ibb.ibbceptrafik,İBB CepTrafik,İstanbul Büyükşehir Belediyesi,5.000.000+,6186946,2.8748825,51249.0,9093.0,5.5.1,15 Eki 2026,ibb.gov.tr
+local,Adana,Adana kart ulaşım,kentkart.mobile.cordova,Kentkart,Kentkart,1.000.000+,3224924,3.9432697,46633.0,15360.0,5.9.5,28 Eyl 2026,kentkart.com
+local,Adana,Adana su,com.gojo.silkroad,Silkroad Origin Mobile Türkiye,GOSU ONLINE CORPORATION,100.000+,232264,4.6792455,19028.0,2434.0,2.0.0,17 Eyl 2026,gojogames.com.tr
+local,Adana,Adana kart ulaşım,abbbilgiislem.abbakllkentuygulamas,Adana Akıllı Kent Uygulaması,Adana Büyükşehir Belediyesi,1.000.000+,1030573,3.1056604,3174.0,1410.0,11.0.15,28 Eki 2026,gmail.com
+local,Adana,Adana kart ulaşım,tr.bel.ordu.ordumkart,Ordum Kart,Ordu Büyükşehir Belediyesi,100.000+,117690,4.39,957.0,235.0,3.3.3,11 Ağu 2026,gmail.com
+local,Adana,Adana kart ulaşım,com.kentkart.kocaelikart,Kocaeli Kart,Kocaeli Büyükşehir Belediyesi,100.000+,180240,4.392157,919.0,266.0,1.4.9,2 Ara 2025,kentkart.com.tr
+local,Adana,Adana Büyükşehir Belediyesi,com.goadana.rotaadanaa,Rota Adana,Adana Büyükşehir Belediyesi,1.000+,4054,3.3913043,23.0,13.0,1.0.8,29 Kas 2021,gmail.com
+local,Adana,Adana Büyükşehir Belediyesi,com.gencadana.abb,Genç Adana,Adana Büyükşehir Belediyesi,5.000+,6352,3.357143,14.0,7.0,Varies with device,,gmail.com
+local,Adana,Adana Büyükşehir Belediyesi,com.inforce.gencseyyah,Genç Seyyah,Konya Buyuksehir Belediyesi,5.000+,8161,3.4615386,13.0,9.0,1.0.9,9 Nis 2026,konya.bel.tr
+local,Adana,Adana Büyükşehir Belediyesi,com.adana.adanapdks,Adana BB PDKS,Adana Büyükşehir Belediyesi,1.000+,4699,4.090909,11.0,0.0,Varies with device,,gmail.com
+local,Adana,Adana Büyükşehir Belediyesi,com.abb.pdkssystem,ABBPDKS,Adana Büyükşehir Belediyesi,50+,53,,,,Varies with device,,gmail.com
+local,Ankara,Ankara su,com.kariyer.androidproject,Kariyer.net İş İlanı Ara & Bul,Kariyer.net Yazılım Geliştirme,10.000.000+,15014827,4.6355214,172663.0,28223.0,8.20.1,23 Eki 2026,kariyer.net
+local,Ankara,Ankara Büyükşehir Belediyesi,com.ego.android,EGO CEP'TE,Ankara Büyükşehir Belediyesi EGO Genel Müdürlüğü,5.000.000+,7420271,2.56059,40610.0,11872.0,5.2.0,25 Eki 2026,ego.gov.tr
+local,Ankara,Ankara su,com.hamidiyeapp,Hamidiye Su Sipariş,Hamidiye Su,100.000+,263074,4.179618,15685.0,3691.0,Varies with device,,medya.istanbul
+local,Ankara,Ankara su,com.sehmusacar.sinavbank.kpss,KPSS & AGS SınavBank,Sehmus Acar,100.000+,388835,4.709712,9263.0,1893.0,3.47-kpss,3 Kas 2026,sinavbank.com
+local,Ankara,Ankara kart ulaşım,air.com.fernus.mobilelibrary.ankara,Ankara Mobil Kütüphane,FERNUS EĞİTİM TEKNOLOJİLERİ A.Ş.,500.000+,508161,4.748538,1708.0,511.0,Varies with device,,fernus.com.tr
+local,Ankara,Ankara Büyükşehir Belediyesi,com.baskentkart,Başkent Kart,Ankara Büyükşehir Belediye Başkanlığı,500.000+,690906,3.5714285,1065.0,469.0,3.3.2,9 Eki 2026,hs01.kep.tr
+local,Ankara,Ankara su,org.uygulama.aski,Aski,Aski Ankara,100.000+,304894,2.27,695.0,441.0,21.0.0,6 Eki 2026,aski.gov.tr
+local,Ankara,Ankara Büyükşehir Belediyesi,com.bbb_genclik_kulubu_app,Büyükşehir Gençlik Kulübü,Bursa Büyükşehir Belediyesi,100.000+,109837,2.15,356.0,227.0,Varies with device,,bursa.bel.tr
+local,Ankara,Ankara su,com.projenyazilim.abantsumobile,Abant Su,Kaya Holding,50.000+,80565,2.13,220.0,152.0,2.1,21 Oca 2026,pasatech.com.tr
+local,Ankara,Ankara kart ulaşım,com.asis.aydinayulas,Aykart,Ayulaş Aydın Ulaşım Hizmetleri San. ve Tic. A.Ş.,50.000+,56314,3.93,194.0,64.0,Varies with device,,gmail.com
+local,Ankara,Ankara Büyükşehir Belediyesi,tr.bel.ankara.mezarlik,ABB Mezarlık Bilgi Sistemi,Ankara Büyükşehir Belediye Başkanlığı,10.000+,24307,2.86,140.0,97.0,2.0.1,8 Ara 2025,gmail.com
+local,Ankara,Ankara su,com.sultanicecek.mobile,Sultan İçecek,SULTAN DOGAL KAYNAK SULARI ANONIM SIRKETI,10.000+,10215,2.9056604,54.0,33.0,Varies with device,,sultanicecek.com.tr
+local,Ankara,Ankara Büyükşehir Belediyesi,tr.bel.ankara.ibys,ABB IBYS,Ankara Büyükşehir Belediye Başkanlığı,500+,752,4.9411764,17.0,9.0,Varies with device,,armakom.com
+local,Ankara,Ankara kart ulaşım,yerli.uygulama.metroAnkara,Ankara Metro Ulaşım,Yerli Uygulama,10.000+,10618,4.0,14.0,3.0,v:3.2.0,23 Nis 2026,gmail.com
+local,Ankara,Ankara su,com.tugokapp.waterreminder,Su İçme Hatırlatıcısı,TuGok App,500+,517,4.625,8.0,6.0,2.0.1,8 Eki 2026,tugokapp.com.tr
+local,Ankara,Ankara Büyükşehir Belediyesi,tr.bel.ankara.baskentkurumsal,Başkent Kurumsal,Ankara Büyükşehir Belediye Başkanlığı,5.000+,7213,4.8333335,6.0,0.0,1.04,18 Haz 2022,gmail.com
+local,Ankara,Ankara kart ulaşım,com.ego.egoDriverRoute,EGO Rota,Ankara Büyükşehir Belediyesi EGO Genel Müdürlüğü,1.000+,2501,3.0,6.0,6.0,1.0.0,23 Eyl 2026,ego.gov.tr
+local,Ankara,Ankara kart ulaşım,com.goankara.rehber,Ankara Ulaşım Rehberi AnkaraGo,GB Mobile Labs,500+,505,3.4,5.0,4.0,1.2.5,1 Kas 2026,gurkanbilgisu.com
+local,Ankara,Ankara su,com.aistudio.ankarasukesintisi.gqwsf,Ankara Su Kesintisi & Barajlar,Rehber SEO,10+,16,,,,Varies with device,,gmail.com
+local,Bursa,Bursa kart ulaşım,com.bursakart.burulas,BursaKart Mobil,Burulaş Bursa Ulaşım A.Ş.,1.000.000+,1462245,4.4894238,41203.0,7449.0,2.2.20,29 Eki 2026,burulas.com.tr
+local,Bursa,Bursa kart ulaşım,com.teknarteknoloji.urfakart,Urfa Ulaşım,Urfa Ulaşım,500.000+,509732,3.010453,2889.0,1325.0,4.0.24,18 Ağu 2025,gmail.com
+local,Bursa,Bursa Büyükşehir Belediyesi,com.kuarkdijital.bursacepte,Bursa Cepte,Bursa Büyükşehir Belediyesi,100.000+,150959,3.72,410.0,193.0,3.0.4,21 Nis 2026,bursa.bel.tr
+local,Bursa,Bursa kart ulaşım,com.serim.burulas,BUDO BBBUS Bilet,Burulaş Bursa Ulaşım A.Ş.,100.000+,134549,2.36,223.0,101.0,1.9.3.0,21 May 2026,burulas.com.tr
+local,Bursa,Bursa su,com.mobile.uludag,Bursa Uludağ Üniversitesi,Bursa Uludağ Üniversitesi,10.000+,33252,1.54,181.0,110.0,1.0.7,28 Eki 2026,uludag.edu.tr
+local,Bursa,Bursa Büyükşehir Belediyesi,com.Buka.Kadinkulubu,Bursa Büyükşehir Kadın Kulübü,Bursa Büyükşehir Belediyesi,10.000+,47381,2.26,138.0,94.0,1.14.1,27 Oca 2025,gmail.com
+local,Bursa,Bursa Büyükşehir Belediyesi,com.mobilbelediye.osmangazi,Bursa'nın Kalbi,T.C. Bursa Osmangazi Belediyesi,10.000+,21180,3.6792452,53.0,25.0,0.3.3,22 Eki 2026,osmangazi.bel.tr
+local,Bursa,Bursa Büyükşehir Belediyesi,m.ekres.bbbanakucagi,Bursa Yuvam,Bursa Büyükşehir Belediyesi,5.000+,6702,3.76,25.0,10.0,Varies with device,,bursa.bel.tr
+local,Bursa,Bursa Büyükşehir Belediyesi,tr.bel.bursa.hybs.v3,HYBS Bursa,Bursa Büyükşehir Belediyesi,500+,681,,,,Varies with device,,bursa.bel.tr
+local,Bursa,Bursa Büyükşehir Belediyesi,com.bbb.visitbursa,Visit Bursa,Bursa Büyükşehir Belediyesi,1.000+,2271,,,,Varies with device,,bursa.com.tr
+local,Bursa,Bursa su,org.buski.buskibiz,BuskiBiz,BUSKİ,10.000+,14540,,,,Varies with device,,gmail.com
+local,Bursa,Bursa su,com.qolaybilisim.bursatpsusipari,Bursa Tüp Su Sipariş,Qolay Bilişim,50+,79,,,,Varies with device,,bursatupsu.com
+local,Bursa,Bursa su,com.qolaybilisim.takestisubursa,Taşkesti Su Bursa,Qolay Bilişim,10+,47,,,,Varies with device,,taskestisubursa.com
+local,Bursa,Bursa su,com.bursa.truzim,Bursa Turizm,My Data Yazılım,100+,249,,,,Varies with device,,mydata.com.tr
+local,Eskişehir,Eskişehir su,com.ciceksepeti.ciceksepeti,Çiçeksepeti - Çiçek & Hediye,Çiçeksepeti,10.000.000+,29877638,4.6350484,401376.0,114742.0,7.0.4,21 Eki 2026,ciceksepeti.com
+local,Eskişehir,Eskişehir kart ulaşım,com.belbim.istanbulkart,İstanbulkart - Dijital Hesabım,BELBİM A.Ş.,10.000.000+,14053903,2.8536816,65598.0,35450.0,6.3.2,20 Eki 2026,belbim.com.tr
+local,Eskişehir,Eskişehir su,com.mobisoft.kitapyurdu,Kitapyurdu,Kitapyurdu Yayıncılık ve İletişim A.Ş.,1.000.000+,3362099,4.7494316,26035.0,5747.0,9.8.7,28 Eki 2026,kitapyurdu.com
+local,Eskişehir,Eskişehir su,com.erikli.mobile,Erikli Su,Erikli Su ve Meşrubat A.Ş.,500.000+,895525,1.8284183,3883.0,2529.0,100.14.9,21 Eyl 2026,erikli.com.tr
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,com.asis.estramulasim,Estram Mobil,Estram Hafif Raylı Sistem İşletmesi,100.000+,421846,3.851632,3420.0,768.0,Varies with device,23 Eki 2026,gmail.com
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,com.mertadsay.eskisehirotobustramvay,Eskişehir Otobüs ve Tramvay,Mert Adsay,10.000+,23998,3.9672132,68.0,49.0,5.0.7,30 Kas 2025,gmail.com
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,com.acilsucu,Eskişehir Su,Qolay Bilişim,1.000+,2643,2.6,10.0,2.0,Varies with device,,acilsucu.com
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,com.eskisehir.net,Eskişehir Net,Sedef Medya,1.000+,1693,3.5555556,9.0,4.0,7.0.2,27 Ağu 2026,gmail.com
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,org.visiteskisehir.app,Visit Eskişehir,Eskişehir Büyükşehir Belediyesi,100+,109,,,,Varies with device,,gmail.com
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,com.honoxia.otobusumnerde,Eskişehir Ulaşım,Şeref Dinçer,100+,284,,,,Varies with device,,gmail.com
+local,Eskişehir,Eskişehir Büyükşehir Belediyesi,com.odamobil.eskisehireo,Eskişehir-Bilecik Eczacı Odası,Hafzullah,100+,210,,,,Varies with device,,eeo.org.tr
+local,Eskişehir,Eskişehir su,com.qolaybilisim.geceksueskisehir,Gecek Su Eskişehir,Qolay Bilişim,100+,300,,,,Varies with device,,geceksueskisehir.com
+local,Mersin,Mersin Büyükşehir Belediyesi,com.tranzmate,Moovit: Toplu Taşıma Rehberi,Moovit,100.000.000+,210192186,3.134338,1532203.0,25607.0,Varies with device,1 Kas 2026,moovit.com
+local,Mersin,Mersin su,com.mobisoft.boyner,Boyner – Online Alışveriş,Boyner Büyük Mağazacılık,10.000.000+,13849757,4.7063355,193013.0,15409.0,8.5.3,16 Eki 2026,boyner.com.tr
+local,Mersin,Mersin su,com.isinolsun.app,İşin Olsun: İş Bul & İlan ver,Kariyer.net Yazılım Geliştirme,10.000.000+,10674542,4.609288,101484.0,30317.0,5.8.9GMS,23 Eki 2026,isinolsun.com
+local,Mersin,Mersin su,com.nestle.tr.nescafe.nescafe3in1loyaltyapp,Nescafé NE'APP - İndir Kazan,NESTLÉ,1.000.000+,2949675,4.684664,85921.0,8394.0,1.18.0,1 Eki 2026,tr.nestle.com
+local,Mersin,Mersin kart ulaşım,com.asis.akillibilet,Asis Akıllı Bilet,Asis Elektronik ve Bilişim Sistemleri,1.000.000+,2568848,2.5341365,9956.0,4533.0,Varies with device,23 Eki 2026,asiselektronik.com.tr
+local,Mersin,Mersin su,com.kobimaster.civilim,Civilim,Civil Mağazacılık A.Ş.,1.000.000+,1621125,4.0328946,3049.0,782.0,4.6,14 Eki 2026,civilim.com
+local,Mersin,Mersin Büyükşehir Belediyesi,tr.bel.ankara.baskentmobil,Başkent Mobil,Ankara Büyükşehir Belediye Başkanlığı,500.000+,785609,2.764706,2566.0,1245.0,5.0.0,4 Nis 2026,ankara.bel.tr
+local,Mersin,Mersin kart ulaşım,com.manisakart.app,Manisa Kart Mobile,Manulaş,100.000+,143441,4.5303645,2439.0,535.0,2.0.0,12 Eki 2026,manulas.com.tr
+local,Mersin,Mersin Büyükşehir Belediyesi,com.teksin.mersin,Teksin,Mersin Büyükşehir Bld,500.000+,888458,3.294686,2097.0,1209.0,1.8.0,29 Eyl 2026,mersin.bel.tr
+local,Mersin,Mersin Büyükşehir Belediyesi,com.asis.mersinakillibiletim,MERSİN33 KART,Mersin Büyükşehir Bld,100.000+,344308,4.331081,1486.0,461.0,Varies with device,,mersin.bel.tr
+local,Mersin,Mersin Büyükşehir Belediyesi,com.dbb,Denizli Büyükşehir Belediyesi,Denizli Büyükşehir Belediye Başkanlığı,100.000+,353631,2.53,779.0,359.0,4.9.2,10 Mar 2026,denizli.bel.tr
+local,Mersin,Mersin kart ulaşım,com.asis.tekirdag,Tekirdağ Kart,Asis Elektronik ve Bilişim Sistemleri,100.000+,158262,3.71,706.0,213.0,Varies with device,,asiselektronik.com.tr
+local,Mersin,Mersin kart ulaşım,com.asis.karabuk,Karabük Ulaşım,Asis Elektronik ve Bilişim Sistemleri,10.000+,19705,2.4705882,51.0,23.0,Varies with device,,asiselektronik.com.tr
+local,Mersin,Mersin Büyükşehir Belediyesi,com.mersin.merbis,Merbis,Mersin Büyükşehir Bld,10.000+,35440,2.6470587,34.0,21.0,1.0.1,1 Nis 2026,mersin.bel.tr
+local,Mersin,Mersin Büyükşehir Belediyesi,com.bigatek.kaptankosku_mersin,Kaptan Köşkü Mersin,Mersin Büyükşehir Bld,5.000+,7024,3.875,16.0,5.0,2.0.0,7 Şub 2025,mersin.bel.tr
+local,Mersin,Mersin Büyükşehir Belediyesi,com.cevresin.iklimapp,Çevresin,Mersin Büyükşehir Bld,100+,156,,,,Varies with device,,mersin.bel.tr
+local,İstanbul,İstanbul Büyükşehir Belediyesi,com.tr.gov.ibb.istanbulsenin,İstanbul Senin,İstanbul Büyükşehir Belediyesi,1.000.000+,4301089,2.7702239,35249.0,11595.0,15.27.4,6 May 2025,ibb.gov.tr
+local,İstanbul,İstanbul kart ulaşım,com.iett.otobusumnerede,Otobüsüm Nerede,İETT Genel Müdürlüğü,1.000.000+,3679473,2.395399,14001.0,9385.0,Varies with device,,iett.gov.tr
+local,İstanbul,İstanbul Büyükşehir Belediyesi,tr.gov.ibb.yurubeistanbul,Yürü Be İstanbul,İstanbul Büyükşehir Belediyesi,100.000+,158737,4.229885,5217.0,1637.0,1.9.13,11 Eyl 2026,yurube.istanbul
+local,İstanbul,İstanbul su,com.igdas.oim.android,İGDAŞ,İGDAŞ Genel Müdürlüğü,100.000+,498005,2.619403,1342.0,751.0,1.6.108,14 Eki 2026,igdas.com.tr
+local,İstanbul,İstanbul su,istanbul.iski.mobil,İSKİ,İSKİ Genel Müdürlüğü,500.000+,505442,2.9629629,1100.0,601.0,4.8.4,10 Oca 2024,iski.gov.tr
+local,İstanbul,İstanbul Büyükşehir Belediyesi,tr.gov.ibb.sehirtiyatrolari,İBB Şehir Tiyatroları,İstanbul Büyükşehir Belediyesi,100.000+,173875,2.59,376.0,153.0,5.2.0,15 Nis 2025,ibb.gov.tr
+local,İstanbul,İstanbul su,com.mobillium.suiste,Su iste: Hızlı Su Siparişi,Su iste,10.000+,44790,3.01,269.0,144.0,1.9.5,21 Ağu 2025,suiste.com
+local,İstanbul,İstanbul kart ulaşım,com.mertadsay.vapurseferleriistanbul,İstanbul Ulaşım Rehberi,Mert Adsay,50.000+,68569,4.53,247.0,64.0,6.2.5,30 Mar 2026,gmail.com
+local,İstanbul,İstanbul Büyükşehir Belediyesi,tr.gov.ibb.semtpati,İBB Semtpati,İstanbul Büyükşehir Belediyesi,10.000+,33735,3.44,215.0,129.0,1.0.19,19 Eyl 2023,ibb.gov.tr
+local,İstanbul,İstanbul su,tr.org.isu.mobile,İSU Mobil,ISU GENEL MÜDÜRLÜĞÜ,50.000+,58765,2.79,179.0,98.0,Varies with device,,isu.gov.tr
+local,İstanbul,İstanbul Büyükşehir Belediyesi,tr.gov.ibb.ibbkarekod,İBB Karekod,İstanbul Büyükşehir Belediyesi,50.000+,70044,3.927835,108.0,27.0,1.8,28 Tem 2025,ibb.gov.tr
+local,İstanbul,İstanbul Büyükşehir Belediyesi,tr.gov.ibb.kurban,İBB Kurban,İstanbul Büyükşehir Belediyesi,5.000+,5157,3.4893618,48.0,17.0,202,20 May 2026,ibb.gov.tr
+local,İstanbul,İstanbul su,edu.istanbul.mobile,İstanbul Üniversitesi,İstanbul Üniversitesi,10.000+,19514,2.7105262,38.0,11.0,1.2.6,13 Ağu 2026,istanbul.edu.tr
+local,İstanbul,İstanbul Büyükşehir Belediyesi,tr.gov.ibb.eplan,İBB E-Plan,İstanbul Büyükşehir Belediyesi,5.000+,5001,3.5,18.0,10.0,1.5,28 Ağu 2026,ibb.gov.tr
+local,İstanbul,İstanbul su,com.ypyazilim.istanbulugeziyorum,İstanbulu Geziyorum,Yasin Vapur,1.000+,4966,4.285714,9.0,2.0,4.1.1,17 Eyl 2026,istanbulugeziyorum.com
+local,İstanbul,İstanbul kart ulaşım,com.istanbulgo.rehber,İstanbul Ulaşım - İstanbulGo,GB Mobile Labs,0+,0,,,,Varies with device,,gurkanbilgisu.com
+local,İstanbul,İstanbul su,com.sozlukistanbul.sozluk_istanbul,İstanbul Sözlük,şehristanbul,100+,177,,,,Varies with device,,gmail.com
+local,İzmir,İzmir su,com.instagram.android,Instagram,Instagram,5.000.000.000+,7853024915,4.1604486,169398424.0,1562221.0,Varies with device,2 Kas 2026,meta.com
+local,İzmir,İzmir Büyükşehir Belediyesi,com.asis.izmirimkart,İzmirim Kart - Dijital Kart,İzmir İnovasyon ve Teknoloji A.Ş.,1.000.000+,1865063,2.5742168,19704.0,5261.0,3.3.0,21 Eki 2026,izmirimkart.com.tr
+local,İzmir,İzmir Büyükşehir Belediyesi,izmirbb.eshotmobile,ESHOT Mobil,İzmir Büyükşehir Belediyesi,1.000.000+,1498347,2.3175592,8092.0,5179.0,3.0.18,8 May 2026,izmir.bel.tr
+local,İzmir,İzmir kart ulaşım,com.mertadsay.izmirulasim,İzmir Akıllı Ulaşım Rehberi,Mert Adsay,100.000+,396275,4.209622,3127.0,1303.0,6.5.6,6 Ara 2025,gmail.com
+local,İzmir,İzmir Büyükşehir Belediyesi,com.izmirbb.bizizmir,Bizİzmir,İzmir Büyükşehir Belediyesi,100.000+,261667,2.8275862,1471.0,1032.0,3.0.3,2 Kas 2026,izmir.bel.tr
+local,İzmir,İzmir kart ulaşım,com.yapps.izmirimkartbakiye,İzmirim Kart Bakiye Sorgulama,YappsMobile,100.000+,160894,4.05,829.0,248.0,1.00,27 Eki 2026,gmail.com
+local,İzmir,İzmir Büyükşehir Belediyesi,tr.com.smartsis.izmir_art,İzmir.Art,İzmir Büyükşehir Belediyesi,50.000+,64390,2.08,182.0,122.0,2.3.2,7 Tem 2026,izmir.art
+local,İzmir,İzmir Büyükşehir Belediyesi,com.izmirbb.prs_uygulamasi,IBB-Intranet,İzmir Büyükşehir Belediyesi,10.000+,27133,2.45,161.0,99.0,3.27.0,22 Eyl 2026,izmir.bel.tr
+local,İzmir,İzmir Büyükşehir Belediyesi,com.ibb.sporizmir,Spor İzmir,İzmir Büyükşehir Belediyesi,50.000+,56578,1.81,129.0,97.0,1.5.15,15 Eyl 2026,izmir.bel.tr
+local,İzmir,İzmir Büyükşehir Belediyesi,com.wizmirnet.net,WizmirNet,İzmir Büyükşehir Belediyesi,10.000+,21687,3.61,112.0,55.0,1.1.0,2 Eyl 2025,izmir.bel.tr
+local,İzmir,İzmir kart ulaşım,com.izmirapp.rehber,İzmir Ulaşım Rehberi - Goİzmir,GB Mobile Labs,10.000+,13955,4.75,106.0,22.0,1.2.7,27 Eki 2026,gurkanbilgisu.com
+local,İzmir,İzmir kart ulaşım,com.ibb.izumApp,İZUM - İzmir Ulaşım Merkezi,İzmir Büyükşehir Belediyesi,10.000+,31005,2.7078652,92.0,50.0,1.0.2,13 Oca 2025,izmir.bel.tr
+local,İzmir,İzmir Büyükşehir Belediyesi,com.unibel.visitizmir,Visit İzmir,İzmir Büyükşehir Belediyesi,10.000+,22402,4.0120482,89.0,34.0,2.4.5,8 Oca 2025,izmir.bel.tr
+local,İzmir,İzmir kart ulaşım,com.senseiteamsoftware.izmireshotdurakalarm,İzmir Ulaşım,Sensei Team Software,100+,319,,,,Varies with device,,gmail.com

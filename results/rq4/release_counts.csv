@@ -1,0 +1,7 @@
+level,kind,n_versions,n_isolated
+central,first,10,0
+central,major,33,24
+central,minor,415,166
+local,first,15,0
+local,major,27,15
+local,minor,300,162

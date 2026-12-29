@@ -1,0 +1,45 @@
+# Geliştirici yanıtı kod kitabı (taslak v0.1) — RQ3
+
+Birim: bir geliştirici/kurum yanıt metni. Yalnızca yanıt metnine bakılır (yorum metni gösterilmez). Her yanıt TEK sınıfa atanır.
+Karar sırası yukarıdan aşağıya: ilk uyan sınıf seçilir.
+
+## 1. redirect — Başka kanala yönlendirme
+Yanıtın ana eylemi, kullanıcıyı çözüm için başka bir kanala göndermektir: telefon/çağrı merkezi, e-posta, web sitesi, uygulama içi destek formu,
+şube/yüz yüze başvuru. Yanıt başka bilgi de içerse, çözüm adımı yanıtın kendisinde verilmiyor ve kullanıcı bir kanala gönderiliyorsa bu sınıf seçilir.
+- "Sorununuz devam ediyorsa ... numaralı İletişim Merkezimiz ile görüşebilir misiniz."
+- "Randevu konusunda mhrsyardim@... adresinden destek alabilirsiniz."
+Not: Yanıt çözüm adımlarını kendisi veriyorsa VE sonda bir kanal öneriyorsa, adımlar asıl içerikse sınıf 2'dir ("devam ederse arayın" cümlesi yalnızca ek ise).
+
+## 2. resolve — Sorun çözmeye yönelik
+Yanıt, yorumdaki konuya özgü somut bilgi verir: neden olduğunu açıklar, çözüm adımı verir, nasıl yapılacağını anlatır, durumu/kararı bildirir.
+- "Uygulamayı kapatıp tekrar açınız. Uygulama bilgisinden 'Verileri temizle'ye basınız."
+- "Banka debit kartları ile yapılan yüklemelerde komisyon alınmamaktadır; kredi kartlarında ... ücret kesilir."
+- "Girişte güvenliği artırmak için kullanıcı adı–şifre yöntemi kaldırılmıştır; e-Devlet ile giriş yapınız."
+- "Arama yaparken tüm kriterlerin doldurulması zorunlu değildir; farklı yollar ... içindir."
+Sadece "iletildi / değerlendireceğiz" demek bu sınıfa girmez (bkz. 3).
+
+## 3. template — Hazır kalıp
+Yoruma özgü içeriği olmayan genel nezaket, teşekkür, özür veya "iletildi/değerlendirilecek" türü yanıt. Başka bir yoruma aynen yapıştırılabilir.
+- "Geri bildiriminiz için teşekkür ederiz."
+- "Merhaba. İlginiz ve olumlu görüşleriniz için teşekkür ederiz. Sağlıklı günler dileriz."
+- "Önerinizi ilgili birime ilettik, teşekkür ederiz."
+- "Yaşadığınız sorun için üzgünüz." (başka içerik yoksa)
+Yoruma bir ayrıntı üzerinden değinen teşekkür ("LGS hazırlığı yorumunuz için teşekkürler, MEBİ'yi faydalı bulmanıza sevindik") da kalıp sayılır, çünkü çözüm/bilgi içermez.
+
+## 4. other — Diğer
+Yukarıdakilere girmeyen yanıtlar: reklam/duyuru, yorumla ilgisiz metin, anlaşılmaz veya boş içerik, kullanıcıya soru sorup bilgi isteme.
+- "Hangi cihazı kullanıyorsunuz?" (bilgi isteme)
+- Kampanya duyurusu.
+
+## Sınır durumları
+- Teşekkür + somut bilgi → 2 (bilgi asıl içerikse).
+- Teşekkür + telefon numarası → 1.
+- "İletildi" + "Sorununuz devam ederse arayınız" → 1.
+- Özür + çözüm adımı → 2.
+- Yalnız özür → 3.
+
+## Ek nesnel gösterge (LLM'siz): standart metin
+Aynı yanıt metninin tüm veride ≥ 50 kez geçmesi, "standart metin" göstergesi olarak ayrıca hesaplanır; LLM sınıfı ile karşılaştırılır.
+
+## Çıktı biçimi (model istemi için)
+[{"id": "...", "type": "redirect|resolve|template|other"}] — her id bir kez.

@@ -1,0 +1,5 @@
+level,n_burst_days,n_apps,near_release,definition
+central,920,10,0.29456521739130437,A_count
+local,662,15,0.2854984894259819,A_count
+central,629,10,0.23529411764705882,B_count_share
+local,326,11,0.29754601226993865,B_count_share

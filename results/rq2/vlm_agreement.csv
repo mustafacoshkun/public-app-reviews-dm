@@ -1,0 +1,17 @@
+feature,pair,n,pct_agree,kappa,kappa_type
+design_style,evren_gemma31b vs mac_gemma12b,311,0.9067524115755627,0.7570020435148456,weighted_quadratic
+design_style,evren_gemma31b vs ubuntu_qwen4b,311,0.7588424437299035,0.2596077542228773,weighted_quadratic
+design_style,mac_gemma12b vs ubuntu_qwen4b,311,0.8392282958199357,0.37391396482305583,weighted_quadratic
+design_style,all three (Fleiss),311,0.7588424437299035,0.43372534800498125,fleiss_unweighted
+perceived_complexity,evren_gemma31b vs mac_gemma12b,311,0.864951768488746,0.7912151146063106,weighted_quadratic
+perceived_complexity,evren_gemma31b vs ubuntu_qwen4b,311,0.6237942122186495,0.5744558925000293,weighted_quadratic
+perceived_complexity,mac_gemma12b vs ubuntu_qwen4b,311,0.6945337620578779,0.6924990372706362,weighted_quadratic
+perceived_complexity,all three (Fleiss),311,0.5916398713826366,0.524314016740601,fleiss_unweighted
+text_amount,evren_gemma31b vs mac_gemma12b,311,0.8263665594855305,0.716010551948052,weighted_quadratic
+text_amount,evren_gemma31b vs ubuntu_qwen4b,311,0.8938906752411575,0.8179124603019712,weighted_quadratic
+text_amount,mac_gemma12b vs ubuntu_qwen4b,311,0.8135048231511254,0.6348289734557564,weighted_quadratic
+text_amount,all three (Fleiss),311,0.7684887459807074,0.6998096142580724,fleiss_unweighted
+screen_type,evren_gemma31b vs mac_gemma12b,309,0.7508090614886731,0.6740015071590053,cohen
+screen_type,evren_gemma31b vs ubuntu_qwen4b,311,0.6816720257234726,0.5871681415929204,cohen
+screen_type,mac_gemma12b vs ubuntu_qwen4b,309,0.6148867313915858,0.5048076923076923,cohen
+screen_type,all three (Fleiss),309,0.5501618122977346,0.586380027654766,fleiss_unweighted

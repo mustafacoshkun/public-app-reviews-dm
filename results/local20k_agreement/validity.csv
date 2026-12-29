@@ -1,0 +1,4 @@
+run,records,valid,invalid,valid_rate_of_records
+full_gemma31b_detailed,504592,503974,618,0.9987752481212544
+local20k_qwen35_4b_gptq,20024,18527,1497,0.9252397123451858
+local20k_gemma12b_mlx8,20006,19994,12,0.9994001799460162

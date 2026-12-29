@@ -1,0 +1,7 @@
+level,sector,reviews_total,reviews_labelled,coverage
+central,education,342198,342081,0.9996580926831834
+central,general,66988,66952,0.9994625903146832
+central,health,194333,194306,0.9998610632265236
+local,general,17008,17005,0.9998236124176858
+local,infrastructure,1252,1252,1.0
+local,transport,73959,73884,0.9989859246339188

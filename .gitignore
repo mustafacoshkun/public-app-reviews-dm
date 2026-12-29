@@ -1,0 +1,44 @@
+# Gizli bilgiler ve yerel ayarlar
+.env
+config.yaml
+
+# Ham veri ve ham API yanıtları
+data/raw/
+*.sqlite
+*.sqlite3
+*.db
+
+# PDF'ler ve görseller
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Model ağırlıkları
+*.safetensors
+*.gguf
+*.bin
+models/
+
+# Python / IDE
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# Altın standart: yorum metni içeren örneklemler ve serbest notlar (yalnızca gold/labels/ depoya girer)
+gold/samples/
+gold/notes/
+
+# LLM etiket çıktıları (tam veri büyük; depoya yalnızca özet/etiket dosyası ayrıca konacak)
+data/processed/annotations/
+data/processed/full/
+
+# RQ2 ham model yanıtları (VLM/OCR)
+data/processed/rq2_*.jsonl
+
+# Yerel notlar
+*.md
+!README.md

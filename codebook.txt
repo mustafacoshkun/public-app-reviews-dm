@@ -1,0 +1,287 @@
+# Kod Kitabı (Codebook) — TASLAK v0.3
+
+
+> Durum: v0.3 (2026-11-03), pilot ayrışma incelemesinden sonra yazar onayıyla: underlying_service
+> daraltıldı, user_satisfaction / use / net_benefits sınırları netleşti, kısa yargı ve emoji kuralı,
+> işaret örnekleri (Bölüm 8). v0.2: government_attitude, uninstall_type, özellik isteği kuralı, şema varyantları.
+> Modellere giden istemler (prompts/) bu dosyadan üretilecek.
+> Kaynak gösterimi: dosya adları `literature/` klasöründeki kayıtlara karşılık gelir.
+> Örnekler gerçek Google Play yorumlarından kısaltılmış/sadeleştirilmiştir; kimlik bilgisi içermez.
+> İstem üretimi (src/build_prompt.py): yalnızca Bölüm 1-5 kullanılır; `prompt:exclude` işaretli bloklar ve
+> kaynak gösterimleri çıkarılır; `prompt:detailed-only` blokları ve `uninstall_type` satırları yalnızca ayrıntılı varyanta girer.
+
+## 1. Etiketleme birimi
+
+- **Birim:** tek bir uygulama yorumu (yorum metni). Yıldız puanı etiketlemede **kullanılmaz**;
+  yalnızca metin esas alınır. (Gerekçe: veride 5 yıldızlı ama şikâyet içeren yorumlar sık;
+  puan–metin uyumsuzluğu ayrıca analiz edilebilir.)
+- **Çok etiketli:** bir yorum birden fazla kategoriye değinebilir.
+- **Duygu, kategori başına:** değinilen her kategori için ayrı bir duygu etiketi verilir.
+<!-- prompt:exclude -->
+  Bu yapı SemEval-2014 ABSA'daki "aspect category polarity" alt görevine denktir
+  (pontiki_2014_semeval).
+- Geliştirici yanıtları ayrı bir şema ile etiketlenir (Bölüm 6).
+<!-- /prompt:exclude -->
+
+## 2. Kategoriler
+
+<!-- prompt:exclude -->
+Altı kategori DeLone ve McLean IS başarı modelinden gelir (delone_1992_quest; delone_2003_tenyear).
+Gösterge örnekleri Petter, DeLone ve McLean'ın ölçüm derlemesine dayanır (petter_2008_measuring);
+e-devlet bağlamına uyarlama için wang_2008_egovernment. Bir ek kategori (`underlying_service`)
+uygulamayı arkasındaki kamu hizmetinden ayırmak için eklenmiştir (lindgren_2013_eservices;
+pedrosa_2023_brapps).
+<!-- /prompt:exclude -->
+
+### 2.1 `system_quality` — Sistem kalitesi
+**Tanım:** Uygulamanın teknik ve işlevsel nitelikleri: çalışırlık, güvenilirlik, hız,
+kullanım kolaylığı, arayüz, gezinme, giriş/kimlik doğrulama, güncelleme sorunları, özellik varlığı.
+**Göstergeler:** açılmıyor, çöküyor, donuyor, yavaş, hata veriyor, giriş yapılamıyor, şifre/biyometri
+sorunu, güncellemeden sonra bozuldu, arayüz karışık/sade, kullanımı kolay, eski sürüm daha iyiydi.
+**Örnekler:**
+- "Güncellemeden sonra hiçbir şey yapamıyorum." → system_quality: olumsuz
+- "Biyometri kısmında sürekli çöküyor, giriş yapılamıyor." → system_quality: olumsuz
+- "Kullanımı çok kolay, sade bir arayüz." → system_quality: olumlu
+- "Parayı çok bekletiyor, online yüklemiyor." → system_quality: olumsuz (uygulamadaki işlem başarısız)
+- "Çok pratik ve kullanışlı." → system_quality: olumlu
+**Kural (yazar onayı, v0.3):** Uygulamaya giriş yapamama, açılmama, uygulama içi işlemin (ödeme, bakiye
+yükleme, kayıt) gerçekleşmemesi **her zaman** system_quality'dir; kurumun veya hizmetin adı geçse bile
+underlying_service eklenmez.
+**Hariç:** Gösterilen verinin yanlış/eksik olması → information_quality.
+
+### 2.2 `information_quality` — Bilgi kalitesi
+**Tanım:** Uygulamanın sunduğu içerik ve verinin niteliği: doğruluk, güncellik, tamlık, anlaşılırlık,
+ilgililik. Eğitim uygulamalarında (EBA, MEBİ vb.) ders içeriği ve materyal bu kategoriye girer.
+**Göstergeler:** yanlış bilgi, eksik kayıt, sonuç görünmüyor, güncel değil, içerik yetersiz/faydalı,
+açıklamalar anlaşılmıyor.
+**Örnekler:**
+- "Ocak'tan sonraki tahlil sonuçlarını göstermiyor." → information_quality: olumsuz
+- "Yeni doğan çocuğum sistemde görünmüyor." → information_quality: olumsuz
+- "Sağlık geçmişini tek yerde görebiliyorsunuz." → information_quality: olumlu; net_benefits: olumlu
+- "Her gün 5000 adım atıyorum, hâlâ 0 gösteriyor." → information_quality: olumsuz
+- "Burada yayınlanan işler gerçek işler." → information_quality: olumlu (içeriğin doğruluğu)
+**Hariç:** Ekranın hiç açılmaması (veri değil sistem sorunu) → system_quality.
+
+### 2.3 `service_quality` — Hizmet kalitesi
+**Tanım:** Uygulamayı sunan kurumun kullanıcıya verdiği **destek**: geri bildirime yanıt verme,
+sorun çözme, yardım masası/çağrı merkezi, iletişim kanallarına ulaşılabilirlik
+<!-- prompt:exclude -->
+(delone_2003_tenyear'deki hizmet kalitesi boyutu; IS'e verilen destek anlamında).
+<!-- /prompt:exclude -->
+**Göstergeler:** kimse cevap vermiyor, destek hattına ulaşılamıyor, şikâyetim çözüldü,
+yazdım ama dönüş olmadı, ilgili birime yönlendirdiler.
+**Örnekler:**
+- "Defalarca yazdım, hiçbir dönüş olmadı." → service_quality: olumsuz
+- "Sorunumu bildirdim, ertesi gün çözüldü, teşekkürler." → service_quality: olumlu
+**Hariç:** Arkadaki kamu hizmetinin kendisi (randevu kapasitesi, vergi oranı, otobüs sıklığı)
+→ underlying_service. "Ulaşamıyorum" ifadesi bir **ekrana/özelliğe** ulaşamamayı anlatıyorsa
+→ system_quality.
+
+### 2.4 `use` — Kullanım
+**Tanım:** Uygulamayı kullanma davranışı veya niyeti: kullanım sıklığı, bırakma/silme, yeniden
+yükleme, kullanmaya devam etme, zorunlu kullanım.
+**Göstergeler:** her gün kullanıyorum, sildim, artık kullanmıyorum, zorunlu olduğu için kullanıyorum,
+tavsiye ederim, yüklemeyin, kimse kullanmıyor (niyet ve davranış).
+**Örnekler:**
+- "Zorunlu olmasa hayatta yüklemem." → use: olumsuz
+- "Çok beğendim, tavsiye ederim." → user_satisfaction: olumlu; use: olumlu
+- "Kullanışsız, kesinlikle yüklemeyin." → system_quality: olumsuz; use: olumsuz
+- "Silip yeniden yükledim, yine hata veriyor." → system_quality: olumsuz
+  (sorun giderme amaçlı silme kullanım davranışı değildir; use eklenmez)
+**Hariç (yazar onayı, v0.3):** Güncelleme, indirme veya yeniden yükleme **denemesi** use değildir; yalnızca
+kullanmaya devam etme, bırakma, tavsiye etme ya da başkalarını vazgeçirme use'dur.
+<!-- prompt:detailed-only -->
+**Silme türü (yalnızca ayrıntılı varyant, Bölüm 9):** yorumda silme/kaldırma geçiyorsa
+`uninstall_type` alanı doldurulur:
+- `abandonment` — kullanıcı uygulamayı bıraktı/bırakacak ("sildim, bir daha yüklemem")
+- `troubleshooting` — sorunu gidermek için sildi/yeniden yükledi ("silip yükledim, yine açılmıyor")
+- `null` — silme geçmiyor veya tür belirlenemiyor
+<!-- /prompt:detailed-only -->
+<!-- prompt:exclude -->
+**Not:** Zorunlu kullanımda "kullanım" boyutunun başarı ölçüsü olarak yorumlanması tartışmalıdır
+(D&M 2003'te ele alınıyor — **tam metinden doğrulanacak**). Bu yüzden zorunluluk ifadeleri ayrıca
+işaretlenir (`mandatory_use: true`), analizde ayrı raporlanır.
+<!-- /prompt:exclude -->
+
+### 2.5 `user_satisfaction` — Kullanıcı memnuniyeti
+**Tanım:** Uygulamaya yönelik **gerekçesiz genel** değerlendirme. Yorum başka bir kategoriye
+gerekçe göstermeden yalnızca genel yargı bildiriyorsa bu kategori kullanılır
+<!-- prompt:exclude -->
+(Maalej vd.'nin "rating" türüne denk; maalej_2016_classification).
+<!-- /prompt:exclude -->
+**Göstergeler:** harika, berbat, çok iyi, rezalet, teşekkürler, beğendim, memnunum, boş, 5 yıldızı hak
+ediyor, sövgü, değerlendirme bildiren emoji (❤️, 😍, 👎).
+**Örnekler:**
+- "Harika bir uygulama." → user_satisfaction: olumlu
+- "Rezalet." → user_satisfaction: olumsuz
+- "Teşekkürler." → user_satisfaction: olumlu
+- "Boş." / "Bu ne IQ" / kısa sövgü → user_satisfaction: olumsuz (irrelevant değil)
+- "❤️ Harika 🇹🇷" → user_satisfaction: olumlu
+- "Uygulama harika ama giriş yapamıyorum." → user_satisfaction: olumlu; system_quality: olumsuz
+- "Çok güzel düzenlemeler olmuş, harika." → system_quality: olumlu; user_satisfaction: olumlu
+- "Faydalı bir uygulama, yararını gördüm 😍" → net_benefits: olumlu; user_satisfaction: olumlu
+**Kural:** Genel yargı + gerekçe varsa ikisi de etiketlenir. Yalnızca gerekçe varsa
+user_satisfaction **eklenmez** (gerekçeden çıkarım yapılmaz). Örnek: "Giriş yapamıyoruz, düzeltin artık
+şunu." → yalnızca system_quality: olumsuz. Şikâyete "berbat", "rezalet" gibi bir genel yargı veya sövgü
+eşlik ediyorsa user_satisfaction da eklenir.
+
+### 2.6 `net_benefits` — Net faydalar
+**Tanım:** Uygulamanın kullanıcıya sağladığı (veya sağlamadığı) somut kazanım: zaman/para
+tasarrufu, sıra beklememe, işlemi uzaktan yapabilme, erişim kolaylığı.
+**Göstergeler:** zaman kazandım, sıra beklemeden, kuyruklara son, evden halledebildim,
+büyük kolaylık, işimizi kolaylaştırıyor, mağdur oldum (fayda kaybı).
+**Örnekler:**
+- "Vergi dairesi kuyruklarına son." → net_benefits: olumlu
+- "Randevumu kolaylıkla alabildim." → net_benefits: olumlu
+- "Büyük bir kolaylık." → net_benefits: olumlu
+- "Esnaf için çok önemli bir uygulama, teşekkür ederim." → net_benefits: olumlu; user_satisfaction: olumlu
+- "Randevu için tarayıcıya yönlendiriyor, bu uygulamanın ne gereği var?" → system_quality: olumsuz;
+  net_benefits: olumsuz
+**Hariç:** "Kullanımı kolay" (arayüz kolaylığı) → system_quality. "Kolaylık sağlıyor" (iş/hayat
+kolaylığı) → net_benefits. Ayrım: kolaylık **uygulamanın kullanımına** mı, **işin görülmesine** mi?
+
+### 2.7 `underlying_service` — Temel kamu hizmeti (ek kategori)
+**Tanım:** Uygulama aracılığıyla erişilen **kamu hizmetinin kendisi** veya kuruma/politikaya dair
+değerlendirme: randevu kapasitesi, sağlık personeli, vergi/ceza miktarı, otobüs sıklığı,
+ücret tarifesi, eğitim politikası. Dar yorumlanır (yazar onayı, v0.3): yalnızca uygulamanın **dışındaki**
+hizmetin kendisi değerlendiriliyorsa kullanılır. Ölçüt: uygulama kusursuz çalışsaydı bu şikâyet yine de
+var olur muydu? Evetse underlying_service, hayırsa system_quality / information_quality.
+<!-- prompt:exclude -->
+Gerekçe: kamu uygulaması kullanıcıları sıklıkla uygulamayı değil hizmeti eleştirir
+(pedrosa_2023_brapps); hizmet ile e-hizmet kavramsal olarak ayrıdır (lindgren_2013_eservices).
+Bu kategori ayrılmazsa sistem ve hizmet kalitesi yapay olarak olumsuz çıkar.
+<!-- /prompt:exclude -->
+**Örnekler:**
+- "Ortopediye bir ay sonraya randevu var." → underlying_service: olumsuz
+- "e-Nabız'a giremiyorum." → system_quality: olumsuz (underlying_service **değil**)
+- "Öğrenci olmama rağmen kartımdan tam ücret çekiliyor." → underlying_service: olumsuz
+- "Uygulama güzel, tek sorun yakın tarihe randevu bulamamak." → user_satisfaction: olumlu;
+  underlying_service: olumsuz
+- "Borçlarımı öderken mutlu olamasam da program 5 yıldızı hak ediyor." → user_satisfaction: olumlu;
+  underlying_service: olumsuz
+**Devlete/kuruma genel tutum:** Uygulamadan bağımsız genel övgü veya yergi ("Allah devlete zeval
+vermesin", "devletimiz var olsun") bir kategori **değil**, `government_attitude` işaretidir (Bölüm 4).
+Örnek: "Büyük bir kolaylık, Allah devlete zeval vermesin." → net_benefits: olumlu;
+government_attitude: positive
+Örnek: "Bu devletin yaptığı hiçbir şeyden bir halt olmaz, 20 dakikadır bekleyiniz ekranı." →
+system_quality: olumsuz; government_attitude: negative
+Örnek: "Helal olsun başkan, güzel düşünülmüş bir uygulama." → user_satisfaction: olumlu;
+government_attitude: positive
+**Belirsiz durum kuralı:** "Hastane bulunamadı / randevu yok" mesajı **hata mesajı, donma, sonsuz
+yükleme** ile birlikte geçiyorsa → system_quality; yalnızca uygun randevu/kapasite yokluğu
+anlatılıyorsa → underlying_service. Emin olunamıyorsa → underlying_service + `ambiguous: true`.
+
+### 2.8 `irrelevant` — İlgisiz
+Uygulama veya hizmetle ilgisi olmayan, anlamsız, değerlendirme bildirmeyen emoji, başka bir konuya
+dair yorumlar. `irrelevant` diğer kategorilerle **birlikte kullanılmaz**. Kısa da olsa olumlu/olumsuz
+yargı bildiren yorumlar ("Boş", "Süper", "❤️") irrelevant değildir → user_satisfaction.
+
+## 3. Duygu etiketleri
+
+Dört etiket (pontiki_2014_semeval'deki kategori düzeyi şemayla aynı):
+
+| Etiket | Tanım |
+|---|---|
+| `positive` | Kategoriye yönelik olumlu değerlendirme |
+| `negative` | Kategoriye yönelik olumsuz değerlendirme, şikâyet |
+| `neutral` | Değerlendirme içermeyen, yalnızca bilgi veren/soru soran/öneri sunan ifade |
+| `mixed` | Aynı kategoride hem olumlu hem olumsuz değerlendirme |
+
+- `neutral`, SemEval-2015'teki "hafif olumlu/olumsuz" anlamında **kullanılmaz** (pontiki_2015_semeval);
+  hafif ifadeler yönüne göre olumlu/olumsuz alır.
+- `mixed` yalnızca **aynı kategori** içindeki çatışma içindir. Farklı kategorilerde farklı duygu
+  (ör. memnuniyet olumlu, sistem olumsuz) `mixed` değildir; iki ayrı etikettir.
+  Örnek: "Arayüz güzel ama giriş 30 saniye sürüyor." → system_quality: mixed
+  Örnek: "Web servis hatası veriyor ama NFC desteği oturmuş." → system_quality: mixed
+<!-- prompt:exclude -->
+- Analiz planı: `mixed` ana analizde ayrı raporlanır; duyarlılık analizinde `neutral` ile birleştirilir
+  (SemEval-2014 sonrası çalışmaların üç sınıfa indirgeme pratiğiyle karşılaştırılabilirlik için).
+  Pontiki vd. (2014) verisinde conflict sıklığı ~%4-5; benzer düşük sıklık beklenir.
+<!-- /prompt:exclude -->
+
+## 4. Ek işaretler (boolean)
+
+| Alan | Ne zaman `true` |
+|---|---|
+| `mandatory_use` | Kullanımın zorunlu olduğu ifade ediliyor |
+| `version_comparison` | Eski sürüm/eski sistemle karşılaştırma var |
+| `feature_request` | Yeni özellik isteniyor |
+| `ambiguous` | Kategori ataması belirsiz (özellikle system_quality ↔ underlying_service) |
+
+İşaret örnekleri (yazar onayı, v0.3): işaretler kategori etiketlerinden bağımsızdır; koşul metinde varsa
+mutlaka eklenir.
+- "Son güncellemeden sonra açılmıyor." → system_quality: olumsuz; `version_comparison`
+- "Eski sürümde nereden nereye sekmesi vardı, kaldırdılar." → `version_comparison`
+- "QR kod yenileme butonu yerleştirin." → system_quality: nötr; `feature_request`
+- "Detaylı su kullanım miktarlarını görebilmeliyiz." → `feature_request`
+- "Devletimiz var olsun, yapanların ellerine sağlık." → user_satisfaction: olumlu; `government_attitude: positive`
+
+Ek alanlar (boolean değil):
+
+| Alan | Değerler | Ne zaman |
+|---|---|---|
+| `government_attitude` | `positive` / `negative` / `null` | Devlete, hükümete veya kuruma uygulamadan bağımsız genel tutum |
+| `uninstall_type` | `abandonment` / `troubleshooting` / `null` | Yalnızca ayrıntılı varyant; silme/kaldırma geçiyorsa |
+
+## 5. Genel karar kuralları
+
+1. Yalnızca metne bakılır; yıldız, uygulama adı veya tarih bilgisinden çıkarım yapılmaz.
+2. Açıkça ifade edilmeyen kategori eklenmez (çıkarım yapılmaz).
+3. Sarkazm: bağlamdan açıkça anlaşılıyorsa gerçek anlamına göre etiketlenir.
+4. Yazım hataları, argo, kısaltmalar normaldir; anlam esas alınır.
+5. Başka kullanıcılara hitap eden yorumlar ("diyenlere sesleniyorum…") da içerdikleri değerlendirmeye göre etiketlenir.
+6. Özellik isteği (yazar onayı, v0.2): system_quality olarak etiketlenir; şikâyet tonundaysa `negative`, öneri tonundaysa `neutral`; ayrıca `feature_request: true`.
+
+## 6. Geliştirici yanıtları şeması
+
+Her yanıt için tek etiket:
+
+| Etiket | Tanım |
+|---|---|
+| `template` | Hazır kalıp; yorumun içeriğine özgü bilgi yok ("Değerli görüşleriniz için teşekkür ederiz.") |
+| `problem_solving` | Soruna özgü açıklama, çözüm adımı veya düzeltme bilgisi |
+| `redirect` | Başka kanala yönlendirme (e-posta, çağrı merkezi, CİMER, web formu) |
+| `other` | Yukarıdakilere girmeyen |
+
+Not: Bir yanıt hem çözüm adımı hem yönlendirme içeriyorsa → `problem_solving`.
+
+## 7. Çıktı biçimi (modeller için)
+
+Token tasarrufu için kısa biçim (v0.2, yazar onayı): etiketler "kategori:duygu" metni; yalnızca true olan
+işaretler ve null olmayan alanlar yazılır. Doğrulayıcı (src/build_prompt.py) bunu tam biçime çevirir.
+
+```json
+{"id": "r17", "labels": ["system_quality:negative", "user_satisfaction:positive"],
+ "flags": ["version_comparison"], "government_attitude": "positive"}
+```
+İlgisiz yorum: `{"id": "r18", "labels": ["irrelevant"]}`. Ayrıntılı varyantta gerekirse `"uninstall_type"`.
+
+## 8. Karara bağlanan sorular
+
+- [x] Devlete genel tutum → `government_attitude` işareti (kategori değil). (v0.2)
+- [x] Özellik isteği kuralı (Bölüm 5.6) onaylandı. (v0.2)
+- [x] Silme türü ayrımı → ayrıntılı varyantta denenecek (Bölüm 9). (v0.2)
+- [x] Pilot ayrışma incelemesi (53 yorum; 48 model etiketi kabul, 4 kod kitabı belirsiz, 1 altın
+  standart doğru) sonrası kurallar (v0.3): underlying_service'in daraltılması ("uygulama kusursuz
+  çalışsaydı" ölçütü); user_satisfaction yalnızca açık genel yargı veya sövgüde; kısa yargı ve
+  değerlendirme bildiren emoji irrelevant değil; use = sürdürme/bırakma/tavsiye niyeti (deneme değil);
+  "faydalı/kolaylık/önemli" → net_benefits; birlikte etiketleme ve mixed örnekleri; işaret örnekleri.
+- [x] Pilot altın standardı düzeltilmeyecek; pilot geliştirme seti sayılır. Nihai doğruluk v0.3 ile
+  kör etiketlenen yeni altın örneklemde ölçülür. (v0.3)
+- [x] Tam veri: gemma-4-31b + ayrıntılı varyant. (v0.3)
+
+## 9. Şema varyantları (yöntemsel karşılaştırma)
+
+Şema ayrıntı düzeyinin LLM etiketleme doğruluğuna ve modeller arası uyuma etkisi ayrıca
+raporlanacak (yöntemsel bulgu adayı).
+
+| Varyant | İçerik |
+|---|---|
+| `simple` | Bölüm 2-4: kategoriler, duygu, boolean işaretler, `government_attitude` |
+| `detailed` | `simple` + `uninstall_type` (ileride başka ince ayrımlar da bu varyanta eklenebilir) |
+
+- Her iki varyant: altın standart (300-500 yorum), pilot ve yerel modellerin 20K alt örneklemi.
+- Tam veri (EVREN): yalnızca bir varyant; pilot sonucuna göre seçilecek.
+- Karşılaştırma ölçütleri: ortak alanlarda (kategori + duygu) F1 ve kappa farkı — ayrıntı eklemenin
+  temel etiketleri bozup bozmadığı; `uninstall_type` alanında altın standarda göre doğruluk.
+- Altın standartta yazar **ayrıntılı** şemayla etiketler (sade şema bundan türetilebilir).
