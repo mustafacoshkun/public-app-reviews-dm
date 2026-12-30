@@ -12,6 +12,12 @@ Kararlar (literatür: literature/index.csv, RQ4 satırları):
 - Ana/alt sürüm: sürüm dizgesinin ilk sayısal bileşeni önceki sürüme göre değiştiyse ana sürüm.
 - Plasebo (ortalamaya dönüş kontrolü): sürüm tarihlerinden >=21 gün uzak rastgele sahte tarihlerle aynı olay çalışması;
   gerçek - plasebo farkı uygulama kümeli bootstrap ile.
+- Sürüm öncesi düşüş denetimi (dip_check): rastgele plasebo tarihleri genel eğilimi dışlar, kötü bir dönemin ardından
+  gelen düzelmeyi (ortalamaya dönüş) dışlamaz. Bu yüzden her olay için bir önceki pencere (42-22 gün önce) eklenir;
+  (1) sürümden önceki 21 günün ondan önceki 21 güne göre değişimi (düşüş) gerçek ve plasebo tarihlerinde karşılaştırılır,
+  (2) plasebo tarihlerinde değişimin düşüşe doğrusal regresyonu kurulur ve gerçek sürümlerdeki değişimin bu beklentiyi
+  ne kadar aştığı hesaplanır, (3) sonraki 21 gün doğrudan önceki pencereyle karşılaştırılır. Güven aralıkları uygulama
+  kümeli bootstrap ile. Çıktı: results/rq4/event_dip_check.csv
 - Patlama: uygulamanın günlük olumsuz (1-2 yıldız) yorum sayısında merkezli kayan Hampel belirleyicisi (Hampel 1974;
   Pearson vd. 2016), yarım pencere K=14 gün, sağlam z = 0.6745 (x - medyan) / MAD; eşik 3 (Leys vd. 2013: "çok tutucu");
   duyarlılık 2,5 ve 3,5. Tanım A yalnız sayı; tanım B ayrıca o günün olumsuz payı kayan medyanın üstünde. MAD=0 olan seyrek serilerde MAD alt sınırı 1; patlama günü en az MIN_BURST_COUNT olumsuz yorum.
@@ -132,6 +138,58 @@ def event_study(df, rel):
     return pd.DataFrame(rows)
 
 
+def add_earlier_window(df, ev):
+    """Her olaya bir önceki pencereyi (olaydan 2*WINDOW ile WINDOW+1 gün önce) ekler: düşüş = önceki 21 gün eksi ondan
+    önceki 21 gün; uzun fark = sonraki 21 gün eksi o önceki pencere. Önceki pencerede en az MIN_WINDOW_REVIEWS yorum."""
+    by_app = {a: d.set_index("date").sort_index() for a, d in df.groupby("app")}
+    w, day = pd.Timedelta(days=WINDOW), pd.Timedelta(days=1)
+    rows = []
+    for r in ev.itertuples():
+        d, t = by_app[r.app], pd.Timestamp(r.release_date)
+        early = d.loc[t - 2 * w: t - w - day]
+        if len(early) < MIN_WINDOW_REVIEWS:
+            rows.append((np.nan,) * 4)
+            continue
+        pre, post = d.loc[t - w: t - day], d.loc[t: t + w - day]
+        rows.append((pre.score.mean() - early.score.mean(), pre.neg.mean() - early.neg.mean(),
+                     post.score.mean() - early.score.mean(), post.neg.mean() - early.neg.mean()))
+    out = ev.copy()
+    out[["dip_mean_rating", "dip_neg_share", "long_mean_rating", "long_neg_share"]] = rows
+    return out.dropna(subset=["dip_mean_rating"])
+
+
+def dip_check(df, ev, pl, B=2000):
+    """Sürüm öncesi düşüş ve ortalamaya dönüş denetimi (bkz. dosya başındaki kararlar)."""
+    e, q = add_earlier_window(df, ev), add_earlier_window(df, pl)
+    ge, gq = dict(tuple(e.groupby("app"))), dict(tuple(q.groupby("app")))
+    apps = e.app.unique()
+
+    def boot(f):
+        rng = np.random.default_rng(SEED)
+        bs = []
+        for _ in range(B):
+            smp = rng.choice(apps, len(apps))
+            bs.append(f(pd.concat([ge[a] for a in smp]), pd.concat([gq[a] for a in smp if a in gq])))
+        return f(e, q), np.percentile(bs, 2.5), np.percentile(bs, 97.5)
+
+    recs = []
+    for o in ("mean_rating", "neg_share"):
+        dip, chg, lng = f"dip_{o}", f"d_{o}", f"long_{o}"
+        slope = np.polyfit(q[dip], q[chg], 1)[0]
+        measures = [
+            ("pre_release_dip", lambda x, y: x[dip].mean() - y[dip].mean(), e[dip].mean(), q[dip].mean()),
+            ("excess_dip_adjusted", lambda x, y: (x[chg] - np.polyval(np.polyfit(y[dip], y[chg], 1), x[dip])).mean(),
+             e[chg].mean(), q[chg].mean()),
+            ("excess_vs_earlier_window", lambda x, y: x[lng].mean() - y[lng].mean(), e[lng].mean(), q[lng].mean()),
+        ]
+        for name, f, real, plac in measures:
+            est, lo, hi = boot(f)
+            recs.append({"outcome": o, "measure": name, "estimate": est, "ci_low": lo, "ci_high": hi,
+                         "real_mean": real, "placebo_mean": plac, "placebo_slope": slope, "n_real": len(e),
+                         "n_apps": e.app.nunique(), "n_placebo": len(q)})
+    return pd.DataFrame(recs)
+
+
 def cluster_boot_mean(x, groups, B=2000):
     rng = np.random.default_rng(SEED)
     d = pd.DataFrame({"x": x, "g": groups}).dropna()
@@ -219,6 +277,9 @@ def main():
                         "n_real": int(e[o].notna().sum()), "n_placebo": int(q[o].notna().sum())})
     exc = pd.DataFrame(exc)
     exc.to_csv(out / "event_excess_over_placebo.csv", index=False)
+    dip = dip_check(df, ev, pl)
+    dip.to_csv(out / "event_dip_check.csv", index=False)
+    print(dip.round(3).to_string(index=False))
     print(exc[exc.outcome.isin(["d_mean_rating", "d_neg_share", "d_neg_system_quality"])].round(3).to_string(index=False))
     print(rel_s.to_string(index=False))
     print(es[es.outcome.isin(["d_mean_rating", "d_neg_share", "d_neg_system_quality"])].round(3).to_string(index=False))
