@@ -1,0 +1,4 @@
+sample,years_without_variation,n_reviews_in_those_years,odds_ratio_low_without_those_years,ci_low,ci_high,n,converged
+all,,0,,,,,
+central,2014,743,0.3548666804723472,0.1612517004483952,0.7809552430100668,602707.0,True
+local,,0,,,,,

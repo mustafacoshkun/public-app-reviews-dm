@@ -82,6 +82,30 @@ for spec, f in SPECS.items():
                         "converged": bool(fit.mle_retvals.get("converged")), "convergence_warning": warn})
 pd.DataFrame(res).to_csv(out / "reply_logit.csv", index=False)
 
+# Yıl sabit etkili modelde tam ayrışma denetimi. Bir örneklemde hiçbir yorumu yanıt almamış (ya da bütün yorumları
+# yanıt almış) bir yıl varsa o yılın katsayısı sonsuza gider ve model yakınsamaz (Albert ve Anderson 1984).
+# Böyle yıllar listelenir ve model onlar çıkarılarak yeniden kurulur. Çıktı: results/rq3/reply_logit_year_separation.csv
+sep = []
+for name, sub in (("all", dfl), ("central", dfl[dfl.level == "central"]), ("local", dfl[dfl.level == "local"])):
+    sub = sub.dropna(subset=["n_chars"])
+    yr = sub.groupby("year").replied.agg(n="size", replied="sum")
+    bad = yr[(yr.replied == 0) | (yr.replied == yr.n)]
+    rec = {"sample": name, "years_without_variation": ";".join(str(int(v)) for v in bad.index),
+           "n_reviews_in_those_years": int(bad.n.sum())}
+    if len(bad):
+        kept = sub[~sub.year.isin(set(bad.index))]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            fit = smf.logit(SPECS["year_fe"], kept).fit(disp=0, maxiter=200, cov_type="cluster",
+                                                        cov_kwds={"groups": pd.factorize(kept.app)[0]})
+        ci = fit.conf_int().loc["low"]
+        rec.update({"odds_ratio_low_without_those_years": float(np.exp(fit.params["low"])),
+                    "ci_low": float(np.exp(ci[0])), "ci_high": float(np.exp(ci[1])), "n": int(fit.nobs),
+                    "converged": bool(fit.mle_retvals.get("converged"))})
+    sep.append(rec)
+sep = pd.DataFrame(sep)
+sep.to_csv(out / "reply_logit_year_separation.csv", index=False)
+
 a = df.groupby(["app", "level", "sector"]).agg(n=("replied", "size"), reply_rate=("replied", "mean"),
                                                 mean_rating=("score", "mean"), low_share=("low", "mean")).reset_index()
 dl = m.groupby("app").delay_days.median().rename("median_delay_days")
@@ -99,4 +123,5 @@ print("YANIT ORANI (düzey):\n", pd.read_csv(out / "reply_rates.csv").query("by=
 print("\nPuana göre:\n", pd.read_csv(out / "reply_rates.csv").query("by=='score'")[["score", "n", "reply_rate"]].round(3).to_string(index=False))
 print("\nSÜRE:\n", d.round(2).to_string(index=False))
 print("\nLOJİSTİK:\n", pd.DataFrame(res).round(3).to_string(index=False))
+print("\nYIL AYRIŞMASI:\n", sep.round(3).to_string(index=False))
 print("\nUYGULAMA DÜZEYİ:\n", pd.DataFrame(cor).round(3).to_string(index=False))
