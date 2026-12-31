@@ -86,3 +86,8 @@ deleted or edited by their authors after collection cannot be recovered in their
 
 Only public reviews were used. User names, profile photos and user IDs were never sent to any model and
 are not stored in this repository.
+
+## License
+
+- Code (`src/`): MIT License, see `LICENSE`.
+- Labels (`gold/labels/` and `model_labels/`): Creative Commons Attribution 4.0 International (CC BY 4.0), see `LICENSE-DATA`.
