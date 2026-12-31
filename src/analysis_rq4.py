@@ -21,6 +21,9 @@ Kararlar (literatür: literature/index.csv, RQ4 satırları):
 - Patlama: uygulamanın günlük olumsuz (1-2 yıldız) yorum sayısında merkezli kayan Hampel belirleyicisi (Hampel 1974;
   Pearson vd. 2016), yarım pencere K=14 gün, sağlam z = 0.6745 (x - medyan) / MAD; eşik 3 (Leys vd. 2013: "çok tutucu");
   duyarlılık 2,5 ve 3,5. Tanım A yalnız sayı; tanım B ayrıca o günün olumsuz payı kayan medyanın üstünde. MAD=0 olan seyrek serilerde MAD alt sınırı 1; patlama günü en az MIN_BURST_COUNT olumsuz yorum.
+- Geriye bakan pencere denetimi (trailing_check): merkezli pencere günün sonrasındaki K günü de kullanır; kurum o gün
+  bu bilgiye sahip olmaz. Aynı kural yalnızca önceki 2K güne bakacak biçimde yeniden kurulur ve merkezli kuralın
+  bulduğu patlama günlerinin ne kadarını bulduğu sayılır. Çıktı: results/rq4/burst_trailing_check.csv
 Kullanım: .venv/bin/python src/analysis_rq4.py
 """
 import csv
@@ -240,6 +243,33 @@ def bursts(df, rel):
     return b
 
 
+def trailing_check(df, rel):
+    """Merkezli kuralın bulduğu patlama günleri, yalnızca önceki 2K güne bakan kuralla da bulunuyor mu (bkz. kararlar)."""
+    b = bursts(df, rel)
+    daily = df.groupby(["app", "date"]).agg(n=("review_id", "size"), neg=("neg", "sum")).reset_index()
+    w, out = 2 * HAMPEL_K, []
+    for a, d in daily.groupby("app"):
+        s = d.set_index("date").neg.asfreq("D", fill_value=0)
+        g = s.shift(1)                                   # o gün ve sonrası pencereye girmez
+        med = g.rolling(w, min_periods=HAMPEL_K + 1).median()
+        mad = (g - med).abs().rolling(w, min_periods=HAMPEL_K + 1).median().clip(lower=1)
+        tot = d.set_index("date").n.asfreq("D", fill_value=0)
+        share = s / tot.replace(0, np.nan)
+        share_med = share.shift(1).rolling(w, min_periods=HAMPEL_K + 1).median()
+        out.append(pd.DataFrame({"app": a, "date": s.index, "z_t": (0.6745 * (s - med) / mad).values,
+                                 "share_above_t": (share > share_med).values}))
+    m = b.merge(pd.concat(out, ignore_index=True), on=["app", "date"])
+    recs = []
+    for defn, zt in [(dn, z) for dn in ("A_count", "B_count_share") for z in (Z_MAIN,) + Z_SENS]:
+        c = (m.z > zt) & (m.neg >= MIN_BURST_COUNT) & (m.share_above if defn == "B_count_share" else True)
+        t = (m.z_t > zt) & (m.neg >= MIN_BURST_COUNT) & (m.share_above_t if defn == "B_count_share" else True)
+        recs.append({"definition": defn, "z_threshold": zt, "n_centered": int(c.sum()), "n_trailing": int(t.sum()),
+                     "n_both": int((c & t).sum()), "share_centered_found": (c & t).sum() / c.sum(),
+                     "share_near_release_trailing": m.near_release[t].mean(),
+                     "share_near_release_centered": m.near_release[c].mean()})
+    return pd.DataFrame(recs)
+
+
 def main():
     out = ROOT / "results/rq4"
     out.mkdir(parents=True, exist_ok=True)
@@ -294,6 +324,9 @@ def main():
                      "baseline_share_near_release": b[b.neg > 0].near_release.mean()})
     pd.DataFrame(sens).to_csv(out / "burst_sensitivity.csv", index=False)
     print(pd.DataFrame(sens).round(3).to_string(index=False))
+    tr = trailing_check(df, rel)
+    tr.to_csv(out / "burst_trailing_check.csv", index=False)
+    print(tr.round(3).to_string(index=False))
 
     comp, bls = [], []
     for defn in ("A_count", "B_count_share"):
